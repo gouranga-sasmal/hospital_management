@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CarePlus Patient Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#0d6e6e",
+                        "background-light": "#f5f7fa",
+                        "background-dark": "#112121",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "1rem",
+                        "xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 min-h-screen pb-24">
+<!-- Top Header Section with Wave/Curved Effect -->
+<header class="bg-primary pt-12 pb-20 px-6 rounded-b-[3rem] relative overflow-hidden">
+<!-- Abstract Decoration for Wave Feel -->
+<div class="absolute top-0 right-0 w-64 h-64 bg-white/10 rounded-full -mr-20 -mt-20 blur-3xl"></div>
+<div class="flex justify-between items-center relative z-10">
+<div class="flex items-center gap-3">
+<div class="size-12 rounded-full border-2 border-white/20 overflow-hidden bg-white/10" data-alt="Portrait of a male patient Alex">
+<img alt="Alex" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBdjqEez-U73l9RTW2m8jSsUuAWtO9aWU_053q5d4j66Mk__Q_v-Tb7zbbrn18gEwLPSKPOL3iNEvn9LCjnYGy0qXaN7VbCBoQ4V7loxC8kfyraVONIocyhgU2zVlZ4Drv-BTtBwyKQBGwocbqrikvQ9QFi0n3uNqz1RQBR1jzG_RQbueNiSSAWH0rzubSQMtJ2mTRAyLBICHGoIJpATkfFtxUi58sx_LKMcXTxmPniKLj38_BgEpZBuChFLWrT6b68gk6_39pVcv0"/>
+</div>
+<div>
+<p class="text-white/80 text-sm font-medium">Hello, Alex</p>
+<h1 class="text-white text-xl font-bold">CarePlus Main Branch</h1>
+</div>
+</div>
+<button class="size-10 flex items-center justify-center rounded-full bg-white/10 text-white">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+</div>
+<!-- Search Bar Overlaying the Header -->
+<div class="absolute left-6 right-6 bottom-[-24px] z-20">
+<label class="flex items-center bg-white dark:bg-slate-800 h-14 rounded-xl shadow-lg px-4 gap-3">
+<span class="material-symbols-outlined text-primary">search</span>
+<input class="flex-1 border-none focus:ring-0 bg-transparent text-slate-900 dark:text-slate-100 placeholder:text-slate-400" placeholder="Doctor name or illness…" type="text"/>
+</label>
+</div>
+</header>
+<!-- Quick Action Grid -->
+<section class="mt-12 px-6">
+<div class="grid grid-cols-2 gap-4">
+<button class="bg-white dark:bg-slate-800 p-5 rounded-xl shadow-sm flex flex-col items-center gap-3 transition-transform active:scale-95">
+<div class="size-12 rounded-full bg-primary/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">person_search</span>
+</div>
+<span class="font-semibold text-sm text-center">Browse Doctors</span>
+</button>
+<button class="bg-white dark:bg-slate-800 p-5 rounded-xl shadow-sm flex flex-col items-center gap-3 transition-transform active:scale-95">
+<div class="size-12 rounded-full bg-primary/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">stethoscope</span>
+</div>
+<span class="font-semibold text-sm text-center">Search by Illness</span>
+</button>
+<button class="bg-white dark:bg-slate-800 p-5 rounded-xl shadow-sm flex flex-col items-center gap-3 transition-transform active:scale-95">
+<div class="size-12 rounded-full bg-primary/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">calendar_month</span>
+</div>
+<span class="font-semibold text-sm text-center">My Appointments</span>
+</button>
+<button class="bg-white dark:bg-slate-800 p-5 rounded-xl shadow-sm flex flex-col items-center gap-3 transition-transform active:scale-95">
+<div class="size-12 rounded-full bg-primary/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">account_circle</span>
+</div>
+<span class="font-semibold text-sm text-center">My Profile</span>
+</button>
+</div>
+</section>
+<!-- Recently Viewed Doctors -->
+<section class="mt-8">
+<div class="flex justify-between items-center px-6 mb-4">
+<h2 class="text-lg font-bold text-slate-900 dark:text-slate-100">Recently viewed doctors</h2>
+<button class="text-primary text-sm font-semibold">See all</button>
+</div>
+<div class="flex overflow-x-auto gap-6 px-6 pb-4 scrollbar-hide no-scrollbar">
+<!-- Doctor 1 -->
+<div class="flex flex-col items-center min-w-[80px] gap-2">
+<div class="size-20 rounded-full border-2 border-primary/20 p-1" data-alt="Portrait of Dr. Sarah Johnson">
+<img alt="Dr. Sarah Johnson" class="w-full h-full rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD4rpr98vO15LlA98EN93nEmtiFP3YL5sEhtU4jrMtwQYb3WUh2pxk-il8dBOcf4ovCbZ8hzjKnE6YclebjYxTBlyf9wrsaM7dMyEOLe70IjoV-mEBh5v88LuxRzsMmL_Sg5njh1xQqDsw5c1KDewyvNCIJTfoSKw6NFI4qhO34IhqY8WR9pZtVqhwkGtzNqMoB_ibqvGhofCgP53q3iHs8eVXVWSDAWQGa_S_SkWnwBJpQrjUjka3fHrWFkBosSycgVV65dUArucM"/>
+</div>
+<p class="text-xs font-bold text-center">Dr. Sarah Johnson</p>
+<p class="text-[10px] text-slate-500">Cardiologist</p>
+</div>
+<!-- Doctor 2 -->
+<div class="flex flex-col items-center min-w-[80px] gap-2">
+<div class="size-20 rounded-full border-2 border-primary/20 p-1" data-alt="Portrait of Dr. Michael Chen">
+<img alt="Dr. Michael Chen" class="w-full h-full rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDNxJkiPf48u6Y7HGZEEnHgYityLwcUJN6KNr7RiBYbFeCD4nwc6V0lO7dt2rfYrH2O5qHRiUZcYR8CzX-SmrobjJmZsDNmcpm-NVkcDxtInL9wARH7Re35B6-CywI1vDXJFKmGzFfe2r0b2UknrHm8s0Dwznfg4s71FRszU3CeTltbR_5hXuYMpGSOnCCdW0x1Ci1VnElmnXzKmRA1Hl-1PvvQy4CE3mv8mt4m4HBFgyinZsAOfbhYv_6ctyd-xEg_82JqdVBrY0s"/>
+</div>
+<p class="text-xs font-bold text-center">Dr. Michael Chen</p>
+<p class="text-[10px] text-slate-500">Neurologist</p>
+</div>
+<!-- Doctor 3 -->
+<div class="flex flex-col items-center min-w-[80px] gap-2">
+<div class="size-20 rounded-full border-2 border-primary/20 p-1" data-alt="Portrait of Dr. Emily Davis">
+<img alt="Dr. Emily Davis" class="w-full h-full rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB-JNztf8yl-0BmOIKK8Lh_u0MKhtWsWdwnhfZ2V-Tjuz7UNTxk8NAfyOZrgXNMijZB0Yng9_Ce-Ch8pmjJ9PpRXrMIbO3FH5l_8FX4xgxrvLsc4rpNNjYOK5mA0N1SHw4glM5JHeNcslc07o9q01bzPUpfezsl8ICE-xzVLrH2DIwwNuDvtivrSQS8qbLaVOkrK_0pMZ8A2YUW4E0eq3418NrCgq7xi-bAdFygojFPM5AfAJ_kpKyGQZ7zOC_vhWBylCFyCpTmyM8"/>
+</div>
+<p class="text-xs font-bold text-center">Dr. Emily Davis</p>
+<p class="text-[10px] text-slate-500">Pediatrician</p>
+</div>
+<!-- Doctor 4 -->
+<div class="flex flex-col items-center min-w-[80px] gap-2">
+<div class="size-20 rounded-full border-2 border-primary/20 p-1" data-alt="Portrait of Dr. Robert Wilson">
+<img alt="Dr. Robert Wilson" class="w-full h-full rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCQW05xamw1ZCeYHcuIyE9DWBnkrXd4mokFp8CQ9q-4wiKeTIzxGuUDDTjGtYJxLCVADo3rHiBMQbhiwbZeH5-zOvohotnUWYwwenTaDJFyfCG9Arh7ZOrphRyLGxveCmCfYrE2bTM4XXJRHPRtjsvNCHH7PIHSLHCYuAOM0qyp2GdXE5ukj1E0sG5UAL1lypXd_VXRe3CuLtvC4BAB-TfDP8X7_Pgr11VL0-9Zj2sPLMZ_24IvespVdYOl36qsKXd4jxy7n3zoLq8"/>
+</div>
+<p class="text-xs font-bold text-center">Dr. Robert Wilson</p>
+<p class="text-[10px] text-slate-500">Dentist</p>
+</div>
+</div>
+</section>
+<!-- Health Tip Card -->
+<section class="mt-4 px-6">
+<div class="bg-primary/5 border border-primary/10 rounded-2xl p-4 flex gap-4 items-center">
+<div class="size-12 bg-primary rounded-xl flex items-center justify-center text-white shrink-0">
+<span class="material-symbols-outlined">lightbulb</span>
+</div>
+<div>
+<h3 class="font-bold text-sm text-primary">Daily Tip</h3>
+<p class="text-xs text-slate-600 dark:text-slate-400">Remember to drink 8 glasses of water today to stay hydrated and energized.</p>
+</div>
+</div>
+</section>
+<!-- Bottom Navigation Bar -->
+<nav class="fixed bottom-0 left-0 right-0 bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 px-6 py-3 z-50">
+<div class="flex justify-between items-center max-w-md mx-auto">
+<a class="flex flex-col items-center gap-1 text-primary" href="#">
+<span class="material-symbols-outlined text-[28px] fill-[1]">home</span>
+<span class="text-[10px] font-bold">Home</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-slate-400 dark:text-slate-500" href="#">
+<span class="material-symbols-outlined text-[28px]">search</span>
+<span class="text-[10px] font-medium">Search</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-slate-400 dark:text-slate-500" href="#">
+<span class="material-symbols-outlined text-[28px]">calendar_today</span>
+<span class="text-[10px] font-medium">Appointments</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-slate-400 dark:text-slate-500" href="#">
+<span class="material-symbols-outlined text-[28px]">person</span>
+<span class="text-[10px] font-medium">Profile</span>
+</a>
+</div>
+<!-- iOS Home Indicator Spacing -->
+<div class="h-5"></div>
+</nav>
+<style>
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</body></html>

@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>My Appointments List</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#1be4e4",
+                        "background-light": "#f6f8f8",
+                        "background-dark": "#112121",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 antialiased">
+<!-- Main Container (Phone Mockup Context) -->
+<div class="relative flex h-screen max-w-md mx-auto flex-col bg-background-light dark:bg-background-dark overflow-hidden shadow-2xl border-x border-slate-200 dark:border-slate-800">
+<!-- Header Section -->
+<header class="sticky top-0 z-10 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md px-4 pt-6 pb-2">
+<div class="flex items-center justify-between mb-6">
+<button class="flex items-center justify-center size-10 rounded-full hover:bg-slate-200 dark:hover:bg-slate-800 transition-colors">
+<span class="material-symbols-outlined text-slate-700 dark:text-slate-300">arrow_back_ios_new</span>
+</button>
+<h1 class="text-xl font-bold tracking-tight">My Appointments</h1>
+<button class="flex items-center justify-center size-10 rounded-full bg-primary/10 text-primary hover:bg-primary/20 transition-colors">
+<span class="material-symbols-outlined">calendar_add_on</span>
+</button>
+</div>
+<!-- Segmented Control Tab Bar -->
+<div class="flex p-1 bg-slate-200 dark:bg-slate-800 rounded-xl">
+<button class="flex-1 py-2 text-sm font-semibold rounded-lg bg-white dark:bg-slate-700 shadow-sm text-slate-900 dark:text-white">
+                    Upcoming
+                </button>
+<button class="flex-1 py-2 text-sm font-medium text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200">
+                    History
+                </button>
+</div>
+</header>
+<!-- Scrollable Appointment List -->
+<main class="flex-1 overflow-y-auto px-4 py-6 space-y-6">
+<!-- Appointment Group: Today -->
+<div class="space-y-4">
+<h3 class="text-xs font-bold uppercase tracking-widest text-slate-400 dark:text-slate-500 ml-1">Today</h3>
+<!-- Appointment Card 1 -->
+<div class="relative pl-8">
+<!-- Timeline Connector -->
+<div class="absolute left-[11px] top-4 bottom-0 w-0.5 bg-primary/20 rounded-full"></div>
+<div class="absolute left-0 top-4 size-6 rounded-full bg-primary border-4 border-background-light dark:border-background-dark z-10"></div>
+<div class="bg-white dark:bg-slate-900 p-4 rounded-xl shadow-sm border border-slate-100 dark:border-slate-800 flex flex-col gap-4">
+<div class="flex justify-between items-start">
+<div class="flex flex-col">
+<span class="text-sm font-bold text-primary">Oct 24, 10:30 AM</span>
+<h4 class="text-lg font-bold mt-1">Dr. Sarah Mitchell</h4>
+<span class="text-sm text-slate-500 dark:text-slate-400">Cardiology Specialist</span>
+</div>
+<div class="size-14 rounded-lg bg-slate-100 dark:bg-slate-800 overflow-hidden border border-slate-200 dark:border-slate-700">
+<img alt="Doctor profile photo" class="w-full h-full object-cover" data-alt="Professional female doctor wearing white coat" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDuEhtw0-vSsehT-y9dsA_-9oQGw14f5HHwOa24HNX6tFlLus-k1q6Ck_1SW_khBgdMvIeebqy3AiQMQGZKAUbIE2Hqy3M_Xzpi6a2xlwwTlvZWtP3pkCs7LEvzG23TtUJs395sxZGLAhM5xFS77k1fEGD_mglcrwxQ1KzOAOQr8mQWiAiDZnCxdRihrRNH6EEyP5oVqdFVNomb6g_Bh3Poxc4pdGYDbGsEcFvvOJfhfewwX6ZpwiNSQkML4neOHGLz8VG5Kj0cMrk"/>
+</div>
+</div>
+<div class="flex items-center justify-between pt-2 border-t border-slate-50 dark:border-slate-800">
+<div class="flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-100 dark:bg-emerald-900/30 text-emerald-600 dark:text-emerald-400 text-xs font-bold">
+<span class="material-symbols-outlined text-[14px]">check_circle</span>
+                                Confirmed
+                            </div>
+<button class="text-primary text-sm font-semibold hover:underline">Reschedule</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Appointment Group: Next Week -->
+<div class="space-y-4">
+<h3 class="text-xs font-bold uppercase tracking-widest text-slate-400 dark:text-slate-500 ml-1">Next Week</h3>
+<!-- Appointment Card 2 -->
+<div class="relative pl-8">
+<div class="absolute left-[11px] top-4 bottom-0 w-0.5 bg-slate-200 dark:bg-slate-800 rounded-full"></div>
+<div class="absolute left-0 top-4 size-6 rounded-full bg-slate-300 dark:bg-slate-700 border-4 border-background-light dark:border-background-dark z-10"></div>
+<div class="bg-white dark:bg-slate-900 p-4 rounded-xl shadow-sm border border-slate-100 dark:border-slate-800 flex flex-col gap-4">
+<div class="flex justify-between items-start">
+<div class="flex flex-col">
+<span class="text-sm font-bold text-slate-500 dark:text-slate-400">Nov 02, 02:00 PM</span>
+<h4 class="text-lg font-bold mt-1 text-slate-800 dark:text-slate-200">Dr. James Chen</h4>
+<span class="text-sm text-slate-500 dark:text-slate-400">Physical Therapy</span>
+</div>
+<div class="size-14 rounded-lg bg-slate-100 dark:bg-slate-800 overflow-hidden border border-slate-200 dark:border-slate-700">
+<img alt="Doctor profile photo" class="w-full h-full object-cover" data-alt="Professional male doctor with glasses" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDU2UbHyo95Qnk27Dp_a_LO1ZfQmE71lJhsReARIAWvkMQn34No_SQyDUr_c1MiD8xYjxP6qeiXX7oDs3P2VQivisrT_GvlQY9Yq6vraXTYZwataUMtzi9kso4HHxAh0WjoWmuaF_czAVJ7NqO2rr5De06YHNi78G4_yWaVEOQdSUONdTgA6Bb5_v2HpMp_k0jkx4GGLDYQFwmZztoZeYDoiKd8jlj2o2DqYWoYp5NNl_ft7yxiB1srELbAEc7jYwDBNM3JkvhVWrI"/>
+</div>
+</div>
+<div class="flex items-center justify-between pt-2 border-t border-slate-50 dark:border-slate-800">
+<div class="flex items-center gap-1.5 px-3 py-1 rounded-full bg-sky-100 dark:bg-sky-900/30 text-sky-600 dark:text-sky-400 text-xs font-bold">
+<span class="material-symbols-outlined text-[14px]">payments</span>
+                                Paid
+                            </div>
+<button class="text-primary text-sm font-semibold hover:underline">Details</button>
+</div>
+</div>
+</div>
+<!-- Appointment Card 3 -->
+<div class="relative pl-8">
+<div class="absolute left-0 top-4 size-6 rounded-full bg-slate-300 dark:bg-slate-700 border-4 border-background-light dark:border-background-dark z-10"></div>
+<div class="bg-white dark:bg-slate-900 p-4 rounded-xl shadow-sm border border-slate-100 dark:border-slate-800 flex flex-col gap-4">
+<div class="flex justify-between items-start">
+<div class="flex flex-col">
+<span class="text-sm font-bold text-slate-500 dark:text-slate-400">Nov 15, 09:15 AM</span>
+<h4 class="text-lg font-bold mt-1 text-slate-800 dark:text-slate-200">Dr. Elena Rodriguez</h4>
+<span class="text-sm text-slate-500 dark:text-slate-400">Neurology</span>
+</div>
+<div class="size-14 rounded-lg bg-slate-100 dark:bg-slate-800 overflow-hidden border border-slate-200 dark:border-slate-700">
+<img alt="Doctor profile photo" class="w-full h-full object-cover" data-alt="Female doctor smiling in clinical setting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDCjbqYMZye1OqQhntU06t7190PtxfP8J2B_IysuGVSzfnQJOkxnym5IxGApMMI5Fj9sCScF3ktsL461CSChR-6Fn6FQZ3OD93kKRdP9rHB-8ULQ7oSinMbjTgHYRo39fTGoFzTKCjUjKKSiI_NCXUiZv74y8mBTNj375dvKKDWtbcp4-RjIRBylkPBWdzYoumOsaL_3GNWz6lcWJs16vE9dXWe8DQTx4U_-8Zk9D0tJ0k-x-H7i53FsNWE0lTTqYdfTEp0CY5zXkg"/>
+</div>
+</div>
+<div class="flex items-center justify-between pt-2 border-t border-slate-50 dark:border-slate-800">
+<div class="flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-100 dark:bg-amber-900/30 text-amber-600 dark:text-amber-400 text-xs font-bold">
+<span class="material-symbols-outlined text-[14px]">schedule</span>
+                                Pending
+                            </div>
+<button class="text-slate-400 text-sm font-semibold hover:text-red-500 transition-colors">Cancel</button>
+</div>
+</div>
+</div>
+</div>
+<div class="h-12"></div> <!-- Spacer for scrolling -->
+</main>
+<!-- Bottom Navigation Bar -->
+<nav class="sticky bottom-0 bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 px-6 py-3 flex items-center justify-between">
+<a class="flex flex-col items-center gap-1 text-slate-400 dark:text-slate-500 transition-colors" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="text-[10px] font-bold">Home</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-primary transition-colors" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1">calendar_month</span>
+<span class="text-[10px] font-bold">Appointments</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-slate-400 dark:text-slate-500 transition-colors" href="#">
+<span class="material-symbols-outlined">chat_bubble</span>
+<span class="text-[10px] font-bold">Messages</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-slate-400 dark:text-slate-500 transition-colors" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="text-[10px] font-bold">Profile</span>
+</a>
+</nav>
+</div>
+</body></html>

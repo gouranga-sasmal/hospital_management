@@ -1,0 +1,1198 @@
+/* ═══════════════════════════════════════════════════════
+   New Appointment Page
+   ═══════════════════════════════════════════════════════ */
+
+.nap-page {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  max-width: 1100px;
+}
+
+/* ── Page header ──────────────────────────────────────── */
+.nap-page-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.nap-head-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.nap-back-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  border: 1px solid #dce5ee;
+  background: #fff;
+  color: #3d5166;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background 110ms ease;
+}
+
+.nap-back-btn:hover { background: #f2f6fb; }
+
+.nap-back-btn svg {
+  width: 16px;
+  height: 16px;
+}
+
+.nap-title {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 800;
+  color: var(--color-text-strong);
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+}
+
+.nap-subtitle {
+  margin: 2px 0 0;
+  font-size: 13px;
+  color: var(--color-text-muted);
+  font-weight: 500;
+}
+
+/* Walk-in / Schedule ahead toggle */
+.nap-type-toggle {
+  display: flex;
+  gap: 0;
+  border: 1px solid #d1dbe6;
+  border-radius: 999px;
+  overflow: hidden;
+  background: #fff;
+}
+
+.nap-toggle-btn {
+  height: 38px;
+  padding: 0 18px;
+  font-size: 13px;
+  font-weight: 700;
+  border: none;
+  background: transparent;
+  color: #5d778f;
+  cursor: pointer;
+  font-family: inherit;
+  transition: background 110ms ease, color 110ms ease;
+}
+
+.nap-toggle-btn:hover { color: #1f2f3f; }
+
+.nap-toggle-btn--active {
+  background: #0c5e5e;
+  color: #ebffff;
+  border-radius: 999px;
+}
+
+/* ── Two-column layout ────────────────────────────────── */
+.nap-layout {
+  display: grid;
+  grid-template-columns: 1fr 296px;
+  gap: 20px;
+  align-items: start;
+}
+
+.nap-form-col {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* ── Section card ─────────────────────────────────────── */
+.nap-section {
+  background: var(--color-bg-surface);
+  border: 1px solid #dfe8f0;
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: 0 1px 3px rgba(16, 24, 40, 0.04);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.nap-section-title {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--color-text-strong);
+  letter-spacing: -0.01em;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.nap-step {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 999px;
+  background: #0c5e5e;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+/* ── Patient Details ──────────────────────────────────── */
+.nap-field-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: #546172;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  margin-bottom: -6px;
+}
+
+.nap-phone-row {
+  display: flex;
+  gap: 8px;
+}
+
+.nap-phone-input {
+  flex: 1;
+  height: 44px;
+  border: 1px solid #dce5ee;
+  border-radius: 12px;
+  padding: 0 14px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #253546;
+  background: #f8fafd;
+  font-family: inherit;
+}
+
+.nap-phone-input::placeholder { color: #9fb2c4; font-weight: 500; }
+
+.nap-phone-input:focus {
+  outline: 2px solid rgba(13, 110, 110, 0.3);
+  outline-offset: 1px;
+  background: #fff;
+}
+
+.nap-search-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  border: 1px solid #dce5ee;
+  background: #f8fafd;
+  color: #5a7386;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  transition: background 110ms ease;
+}
+
+.nap-search-btn:hover { background: #e8f4f4; color: #0d6e6e; }
+
+.nap-search-btn svg { width: 17px; height: 17px; }
+
+.nap-patient-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+.nap-patient-top-row {
+  display: grid;
+  grid-template-columns: 1fr 110px 170px;
+  gap: 12px;
+}
+
+.nap-patient-top-row--multi-profile {
+  grid-template-columns: 1fr 130px;
+}
+
+.nap-input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.nap-input-group--phone {
+  grid-column: 1 / 2;
+}
+
+.nap-input-group--gender {
+  grid-column: auto;
+}
+
+.nap-patient-meta-row {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 1fr 1fr 180px;
+  gap: 12px;
+}
+
+.nap-patient-meta-row--new-profile {
+  grid-template-columns: 1.3fr 0.7fr 1fr;
+}
+
+.nap-form-input {
+  width: 100%;
+  height: 44px;
+  border: 1px solid #dce5ee;
+  border-radius: 12px;
+  padding: 0 14px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #253546;
+  background: #f8fafd;
+  font-family: inherit;
+}
+
+.nap-form-input::placeholder {
+  color: #9fb2c4;
+  font-weight: 500;
+}
+
+.nap-form-input:focus {
+  outline: 2px solid rgba(13, 110, 110, 0.3);
+  outline-offset: 1px;
+  background: #fff;
+}
+
+.nap-select.nap-form-input {
+  padding-right: 38px;
+}
+
+.nap-gender-switch {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 44px;
+  padding: 4px;
+  border: 1px solid #dce5ee;
+  border-radius: 12px;
+  background: #f8fafd;
+}
+
+.nap-gender-btn {
+  flex: 1;
+  height: 100%;
+  border: none;
+  border-radius: 9px;
+  background: transparent;
+  color: #6b8398;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: inherit;
+  transition: background 100ms ease, color 100ms ease;
+}
+
+.nap-gender-btn:hover {
+  background: #eef4fb;
+  color: #2d4258;
+}
+
+.nap-gender-btn--active {
+  background: #0d6e6e;
+  color: #fff;
+}
+
+/* Patient found card */
+.nap-patient-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  background: #f0faf7;
+  border: 1px solid #bbe6d8;
+  border-radius: 13px;
+}
+
+.nap-patient-avatar {
+  width: 42px;
+  height: 42px;
+  border-radius: 999px;
+  background: #d2efe8;
+  color: #0f6752;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.nap-patient-avatar svg { width: 22px; height: 22px; }
+
+.nap-patient-info {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.nap-patient-name-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.nap-patient-name {
+  font-size: 15px;
+  font-weight: 800;
+  color: #1b2f3e;
+}
+
+.nap-found-badge {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  background: #0d6e6e;
+  color: #fff;
+  border-radius: 999px;
+  padding: 2px 8px;
+}
+
+.nap-patient-meta {
+  font-size: 12px;
+  font-weight: 600;
+  color: #6e8c96;
+}
+
+.nap-not-found {
+  font-size: 13px;
+  font-weight: 600;
+  color: #c0392b;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  border-radius: 10px;
+  padding: 10px 14px;
+}
+
+.nap-account-banner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-radius: 12px;
+  padding: 10px 12px;
+}
+
+.nap-account-banner--found {
+  background: #eaf3de;
+  border: 1px solid #97c459;
+}
+
+.nap-account-banner--new {
+  background: #faeeda;
+  border: 1px solid #ef9f27;
+  align-items: flex-start;
+}
+
+.nap-account-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: #3b6d11;
+  flex-shrink: 0;
+}
+
+.nap-account-title {
+  font-size: 12px;
+  font-weight: 700;
+  color: #27500a;
+}
+
+.nap-account-sub {
+  font-size: 11px;
+  color: #3b6d11;
+}
+
+.nap-account-banner--new .nap-account-title {
+  color: #633806;
+}
+
+.nap-account-banner--new .nap-account-sub {
+  color: #854f0b;
+}
+
+.nap-profile-selector {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.nap-profile-selector-label {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 700;
+  color: #637689;
+}
+
+.nap-profile-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.nap-profile-chip {
+  border: 1px solid #d8e2ec;
+  background: #f8fbfd;
+  border-radius: 999px;
+  padding: 6px 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.nap-profile-chip--active {
+  border-color: #0f6e56;
+  background: #e1f5ee;
+}
+
+.nap-profile-chip-avatar {
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.nap-profile-chip-content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+}
+
+.nap-profile-chip-name {
+  font-size: 12px;
+  font-weight: 700;
+  color: #1f2f3f;
+}
+
+.nap-profile-chip-rel {
+  font-size: 10px;
+  color: #8799aa;
+}
+
+.nap-profile-add-btn {
+  border: 1px dashed #c8d4df;
+  background: transparent;
+  border-radius: 999px;
+  padding: 0 12px;
+  height: 36px;
+  color: #62788d;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.nap-profile-add-btn:hover {
+  border-color: #0f6e56;
+  color: #0f6e56;
+  background: #e1f5ee;
+}
+
+.nap-profile-form {
+  background: #f9fafb;
+  border: 1px dashed #d1d5db;
+  border-radius: 12px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.nap-profile-form-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.nap-profile-form-title {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 800;
+  color: #394b5d;
+}
+
+.nap-profile-form-close {
+  border: none;
+  background: transparent;
+  color: #95a4b3;
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.nap-profile-save-btn {
+  width: fit-content;
+  height: 36px;
+  border: none;
+  border-radius: 9px;
+  padding: 0 14px;
+  background: #0c5e5e;
+  color: #eaffff;
+  font-size: 12px;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.nap-profile-save-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.nap-input-group--gender-inline {
+  max-width: 320px;
+}
+
+/* ── Doctor & Branch ──────────────────────────────────── */
+/* ── Branch select ────────────────────────────────────── */
+.nap-field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.nap-select-wrap {
+  position: relative;
+}
+
+.nap-select-wrap::after {
+  content: '';
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  width: 8px;
+  height: 8px;
+  border-right: 1.8px solid #6d8093;
+  border-bottom: 1.8px solid #6d8093;
+  transform: translateY(-70%) rotate(45deg);
+  pointer-events: none;
+}
+
+.nap-select {
+  appearance: none;
+  width: 100%;
+  height: 44px;
+  border: 1px solid #dce5ee;
+  border-radius: 12px;
+  padding: 0 38px 0 14px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #253546;
+  background: #f8fafd;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.nap-select:focus {
+  outline: 2px solid rgba(13, 110, 110, 0.3);
+  outline-offset: 1px;
+  background: #fff;
+}
+
+.nap-no-doctors {
+  font-size: 13px;
+  font-weight: 600;
+  color: #8fa3b5;
+  text-align: center;
+  padding: 20px 0 8px;
+  margin: 0;
+}
+
+.nap-warning-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  background: #fffbeb;
+  border: 1px solid #fde68a;
+  border-radius: 11px;
+  padding: 11px 14px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #854d0e;
+  line-height: 1.45;
+}
+
+.nap-warning-icon {
+  flex-shrink: 0;
+  color: #d97706;
+  display: flex;
+  align-items: center;
+  margin-top: 1px;
+}
+
+.nap-warning-icon svg { width: 16px; height: 16px; }
+
+.nap-doctor-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.nap-doctor-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  padding: 14px 16px;
+  border: 1.5px solid #dfe8f0;
+  border-radius: 14px;
+  background: #fafcfe;
+  cursor: pointer;
+  text-align: left;
+  font-family: inherit;
+  transition: border-color 120ms ease, background 120ms ease, box-shadow 120ms ease;
+}
+
+.nap-doctor-card:hover {
+  border-color: #b8d4e0;
+  background: #f5fbff;
+}
+
+.nap-doctor-card--selected {
+  border-color: #0c5e5e;
+  background: #f0faf9;
+  box-shadow: 0 0 0 3px rgba(12, 94, 94, 0.1);
+}
+
+.nap-doc-avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #c7dff7 0%, #a3c8ef 100%);
+  color: #1b4e78;
+  font-size: 14px;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  border: 1px solid #b8d4e8;
+}
+
+.nap-doc-info {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  flex: 1;
+  min-width: 0;
+}
+
+.nap-doc-name {
+  font-size: 14px;
+  font-weight: 800;
+  color: #1a2e40;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.nap-doc-meta {
+  font-size: 12px;
+  font-weight: 600;
+  color: #6b8398;
+}
+
+.nap-doc-availability {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 5px;
+  flex-shrink: 0;
+}
+
+.nap-avail-badge {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  border-radius: 999px;
+  padding: 3px 9px;
+  line-height: 1.3;
+}
+
+.nap-avail-badge--available {
+  background: #dcfce7;
+  color: #14532d;
+}
+
+.nap-avail-badge--paused {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.nap-avail-sub {
+  font-size: 11px;
+  font-weight: 600;
+  color: #7d94aa;
+}
+
+/* ── Queue Status card ────────────────────────────────── */
+.nap-queue-card {
+  border-radius: 14px;
+  background: linear-gradient(145deg, #0a5656 0%, #0d7272 55%, #0e8080 100%);
+  padding: 28px 20px 22px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+}
+
+.nap-queue-est-label {
+  font-size: 13px;
+  font-weight: 700;
+  color: #b8e8e8;
+  letter-spacing: 0.02em;
+}
+
+.nap-token-circle {
+  width: 90px;
+  height: 90px;
+  border-radius: 999px;
+  background: #063e3e;
+  border: 3px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
+}
+
+.nap-token-word {
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  color: #6ac5c5;
+  text-transform: uppercase;
+  line-height: 1;
+}
+
+.nap-token-num {
+  font-size: 26px;
+  font-weight: 900;
+  color: #fff;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.nap-wait-row {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.nap-wait-icon { color: #56c7c7; display: flex; align-items: center; }
+.nap-wait-icon svg { width: 15px; height: 15px; }
+
+.nap-wait-text {
+  font-size: 13px;
+  font-weight: 700;
+  color: #a8e0e0;
+}
+
+/* ── Consultation Notes ───────────────────────────────── */
+.nap-notes {
+  width: 100%;
+  box-sizing: border-box;
+  border: 1px solid #dce5ee;
+  border-radius: 12px;
+  padding: 13px 14px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #253546;
+  background: #f9fbfd;
+  font-family: inherit;
+  resize: vertical;
+  min-height: 100px;
+  line-height: 1.55;
+}
+
+.nap-notes::placeholder { color: #9fb2c6; }
+
+.nap-notes:focus {
+  outline: 2px solid rgba(13, 110, 110, 0.3);
+  outline-offset: 1px;
+  background: #fff;
+}
+
+@media (max-width: 680px) {
+  .nap-patient-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .nap-patient-top-row {
+    grid-template-columns: 1fr;
+  }
+
+  .nap-patient-meta-row {
+    grid-template-columns: 1fr;
+  }
+
+  .nap-input-group--phone {
+    grid-column: auto;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════
+   Sidebar
+   ═══════════════════════════════════════════════════════ */
+
+.nap-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  position: sticky;
+  top: 24px;
+}
+
+.nap-summary-serial {
+  padding: 14px 18px 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+}
+
+.nap-summary-serial-circle {
+  width: 56px;
+  height: 56px;
+  border-radius: 999px;
+  background: #0d6060;
+  color: #fff;
+  font-size: 20px;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  display: grid;
+  place-items: center;
+}
+
+.nap-summary-serial-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: #8ea1b5;
+}
+
+/* Queue position badge */
+.nap-sidebar-queue-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.nap-sidebar-token-circle {
+  width: 100px;
+  height: 100px;
+  border-radius: 999px;
+  background: #0d6060;
+  color: #fff;
+  font-size: 30px;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 6px 22px rgba(13, 96, 96, 0.38);
+}
+
+.nap-sidebar-queue-label {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.11em;
+  color: #7a9aaa;
+  text-transform: uppercase;
+}
+
+/* Summary card */
+.nap-summary-card {
+  background: var(--color-bg-surface);
+  border: 1px solid #dfe8f0;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(16, 24, 40, 0.04);
+}
+
+.nap-summary-head {
+  padding: 16px 18px 14px;
+  border-bottom: 1px solid #edf2f7;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.nap-summary-title {
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--color-text-strong);
+  letter-spacing: -0.01em;
+}
+
+.nap-summary-sub {
+  font-size: 11px;
+  font-weight: 600;
+  color: #8aa0b4;
+}
+
+.nap-summary-rows {
+  padding: 12px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.nap-summary-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.nap-summary-key {
+  font-size: 12px;
+  font-weight: 600;
+  color: #7a94a8;
+}
+
+.nap-summary-val {
+  font-size: 13px;
+  font-weight: 700;
+  color: #1b2f3e;
+  text-align: right;
+  max-width: 150px;
+  word-break: break-word;
+}
+
+/* Fee block */
+.nap-fee-block {
+  border-top: 1px solid #edf2f7;
+  padding: 13px 18px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.nap-fee-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.nap-fee-key {
+  font-size: 12px;
+  font-weight: 600;
+  color: #7a94a8;
+}
+
+.nap-fee-val {
+  font-size: 13px;
+  font-weight: 700;
+  color: #253546;
+}
+
+.nap-fee-row--total {
+  padding-top: 8px;
+  border-top: 1px solid #edf2f7;
+  margin-top: 2px;
+}
+
+.nap-fee-row--total .nap-fee-key {
+  font-size: 13px;
+  font-weight: 800;
+  color: #1b2f3e;
+}
+
+.nap-fee-row--total .nap-fee-val {
+  font-size: 15px;
+  font-weight: 900;
+  color: #0c5e5e;
+}
+
+/* Action buttons */
+.nap-create-btn {
+  width: 100%;
+  height: 46px;
+  border-radius: 12px;
+  border: none;
+  background: #0c5e5e;
+  color: #e8ffff;
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+  font-family: inherit;
+  transition: background 110ms ease;
+}
+
+.nap-create-btn:hover:not(:disabled) { background: #0a5252; }
+
+.nap-create-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.nap-create-btn:focus,
+.nap-draft-btn:focus,
+.nap-back-btn:focus,
+.nap-search-btn:focus,
+.nap-toggle-btn:focus,
+.nap-doctor-card:focus,
+.nap-phone-input:focus,
+.nap-notes:focus {
+  outline: 2px solid rgba(12, 94, 94, 0.35);
+  outline-offset: 2px;
+}
+
+.nap-draft-btn {
+  width: 100%;
+  height: 40px;
+  border-radius: 12px;
+  border: 1px solid #d5e0ea;
+  background: #fff;
+  color: #4d6578;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: inherit;
+  transition: background 110ms ease;
+}
+
+.nap-draft-btn:hover { background: #f4f8fc; }
+
+/* ── Create Appointment Modal ─────────────────────────── */
+.nap-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(8, 20, 35, 0.46);
+  backdrop-filter: blur(2px);
+  display: grid;
+  place-items: center;
+  z-index: 1200;
+  padding: 18px;
+}
+
+.nap-modal {
+  width: min(460px, 100%);
+  background: #fff;
+  border: 1px solid #dce6f0;
+  border-radius: 16px;
+  box-shadow: var(--shadow-3);
+  padding: 18px;
+}
+
+.nap-modal-title {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 800;
+  color: #13293d;
+  letter-spacing: -0.02em;
+}
+
+.nap-modal-subtitle {
+  margin: 6px 0 14px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #647b92;
+}
+
+.nap-modal-details {
+  border: 1px solid #e7edf4;
+  border-radius: 12px;
+  background: #f8fbfd;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.nap-modal-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 13px;
+  color: #647b92;
+}
+
+.nap-modal-row strong {
+  color: #1f3a53;
+  font-size: 13px;
+  text-align: right;
+}
+
+.nap-modal-actions {
+  margin-top: 14px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.nap-modal-btn {
+  height: 38px;
+  border-radius: 10px;
+  padding: 0 14px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  border: 1px solid transparent;
+  font-family: inherit;
+}
+
+.nap-modal-btn--secondary {
+  background: #fff;
+  color: #48637b;
+  border-color: #cfdae6;
+}
+
+.nap-modal-btn--secondary:hover {
+  background: #f4f8fc;
+}
+
+.nap-modal-btn--primary {
+  background: #0c5e5e;
+  color: #eaffff;
+}
+
+.nap-modal-btn--primary:hover {
+  background: #0a5252;
+}
+
+/* ── Responsive ───────────────────────────────────────── */
+@media (max-width: 900px) {
+  .nap-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .nap-sidebar {
+    position: static;
+    /* On small screens render sidebar under the form */
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: flex-start;
+  }
+
+  .nap-sidebar-queue-wrap { flex: 1; min-width: 120px; }
+  .nap-summary-card       { flex: 2; min-width: 240px; }
+  .nap-create-btn,
+  .nap-draft-btn          { flex: 1; min-width: 140px; }
+}
+
+@media (max-width: 600px) {
+  .nap-page-head {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .nap-sidebar {
+    flex-direction: column;
+  }
+
+  .nap-title { font-size: 24px; }
+}

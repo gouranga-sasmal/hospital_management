@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#0d6e6e",
+                        "background-light": "#f6f8f8",
+                        "background-dark": "#112121",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope"]
+                    },
+                    borderRadius: {"DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<title>Booking Success Confirmation</title>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 antialiased">
+<div class="relative flex min-h-screen w-full flex-col overflow-x-hidden max-w-md mx-auto bg-background-light dark:bg-background-dark">
+<!-- Top App Bar -->
+<div class="flex items-center p-4 justify-between">
+<div class="text-primary flex size-10 shrink-0 items-center justify-center rounded-full hover:bg-primary/10 transition-colors">
+<span class="material-symbols-outlined">arrow_back</span>
+</div>
+<h2 class="text-slate-900 dark:text-slate-100 text-lg font-bold leading-tight tracking-tight flex-1 text-center pr-10">Confirmation</h2>
+</div>
+<!-- Success Header -->
+<div class="flex flex-col items-center px-4 pt-8 pb-6">
+<div class="bg-primary/10 dark:bg-primary/20 p-6 rounded-full mb-6">
+<div class="bg-primary size-16 rounded-full flex items-center justify-center shadow-lg shadow-primary/20">
+<span class="material-symbols-outlined text-white text-4xl">check</span>
+</div>
+</div>
+<h1 class="text-slate-900 dark:text-slate-100 text-[28px] font-extrabold leading-tight text-center">Appointment Confirmed!</h1>
+<p class="text-slate-500 dark:text-slate-400 text-center mt-2 px-6">Your appointment has been successfully scheduled at CarePlus Hospital.</p>
+</div>
+<!-- Booking Details Card -->
+<div class="px-4 mb-6">
+<div class="bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-slate-100 dark:border-slate-700 overflow-hidden">
+<div class="p-6">
+<div class="flex justify-between items-start mb-6">
+<div class="flex flex-col gap-1">
+<span class="text-primary font-bold text-sm uppercase tracking-wider">Upcoming Visit</span>
+<h3 class="text-slate-900 dark:text-slate-100 text-xl font-bold">Dr. Sarah Mitchell</h3>
+<p class="text-slate-500 dark:text-slate-400 text-sm">Senior Cardiologist</p>
+</div>
+<div class="bg-primary text-white size-14 rounded-full flex flex-col items-center justify-center shadow-md">
+<span class="text-[10px] font-medium leading-none opacity-80">SERIAL</span>
+<span class="text-lg font-bold leading-none">#14</span>
+</div>
+</div>
+<div class="space-y-4">
+<div class="flex items-center gap-3">
+<div class="bg-primary/10 dark:bg-primary/20 p-2 rounded-lg text-primary">
+<span class="material-symbols-outlined text-xl">calendar_today</span>
+</div>
+<div class="flex flex-col">
+<p class="text-slate-500 dark:text-slate-400 text-xs font-medium uppercase tracking-tight">Date &amp; Time</p>
+<p class="text-slate-900 dark:text-slate-100 font-semibold">Monday, 24th Oct • 10:30 AM</p>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<div class="bg-primary/10 dark:bg-primary/20 p-2 rounded-lg text-primary">
+<span class="material-symbols-outlined text-xl">location_on</span>
+</div>
+<div class="flex flex-col">
+<p class="text-slate-500 dark:text-slate-400 text-xs font-medium uppercase tracking-tight">Location</p>
+<p class="text-slate-900 dark:text-slate-100 font-semibold">CarePlus Hospital, Main Branch</p>
+</div>
+</div>
+</div>
+<div class="mt-6 pt-6 border-t border-slate-100 dark:border-slate-700">
+<div class="w-full h-32 rounded-lg overflow-hidden bg-slate-200 dark:bg-slate-700 relative">
+<img alt="Map Location" class="w-full h-full object-cover" data-alt="Map showing hospital location in city" data-location="CarePlus Hospital Main Branch" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB5thjRbeVJhIHt__YpVPeJI3qcW45RQ33fqIIUrTfGTc1CbYj7wTraXfnIgdvsjIRJmPEbbEzIAyuGAnkxHv1aX6p_wFzeLTYalhIAru_EEuR0zJdnbJzWDIFSqK_xnxL9sTNqIktZYKNvds4hkoC7-6xXlZTeHtrdfVbjvc7lmMNiBrt6pSy_YGSkHpLfJGSIVSfcSdgCVh7kb3JZ81lIiHWzXtpBWQsYu6nzL3l2vODh60tyra-7TjgToi9fAZVBZvwCBtviRF4"/>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Reminders Section -->
+<div class="px-4 mb-8">
+<h3 class="text-slate-900 dark:text-slate-100 text-base font-bold mb-3 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-xl">notifications</span>
+                Set Reminders
+            </h3>
+<div class="flex flex-wrap gap-2">
+<button class="flex items-center gap-2 rounded-full bg-primary/10 dark:bg-primary/20 px-4 py-2 border border-primary/20 transition-all hover:bg-primary/20">
+<span class="material-symbols-outlined text-primary text-sm">calendar_month</span>
+<span class="text-slate-800 dark:text-slate-200 text-sm font-semibold">Remind 1 day before</span>
+</button>
+<button class="flex items-center gap-2 rounded-full bg-primary/10 dark:bg-primary/20 px-4 py-2 border border-primary/20 transition-all hover:bg-primary/20">
+<span class="material-symbols-outlined text-primary text-sm">schedule</span>
+<span class="text-slate-800 dark:text-slate-200 text-sm font-semibold">Remind 4 hours before</span>
+</button>
+</div>
+</div>
+<!-- Action Buttons -->
+<div class="mt-auto px-4 pb-10 flex flex-col gap-3">
+<button class="w-full flex items-center justify-center gap-2 rounded-xl border-2 border-primary py-3.5 px-4 text-primary font-bold hover:bg-primary/5 transition-colors">
+<span class="material-symbols-outlined">share</span>
+                Share Details
+            </button>
+<a class="w-full text-center py-2 text-primary font-bold hover:underline" href="#">
+                View My Appointments
+            </a>
+</div>
+</div>
+</body></html>

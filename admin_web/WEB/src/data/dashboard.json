@@ -1,0 +1,72 @@
+{
+  "kpis": {
+    "totalBooked": { "value": 34, "trend": "+12.5%" },
+    "checkedIn": { "value": 18, "trend": "+5.2%" },
+    "pending": { "value": 10, "trend": "-2.4%" },
+    "revenue": { "value": 17500, "trend": "+15.8%" }
+  },
+  "doctorAppointments": [
+    {
+      "id": "d1",
+      "name": "Dr. Sagnik Chatterjee",
+      "cabin": "Cabin 204",
+      "avatar": null,
+      "specialty": "Cardiology",
+      "status": "Active",
+      "patients": { "current": 12, "max": 15 }
+    },
+    {
+      "id": "d2",
+      "name": "Dr. Ipsita Ghosh",
+      "cabin": "Cabin 102",
+      "avatar": null,
+      "specialty": "Dermatology",
+      "status": "On Break",
+      "patients": { "current": 8, "max": 20 }
+    },
+    {
+      "id": "d3",
+      "name": "Dr. Arindam Dey",
+      "cabin": "Cabin 305",
+      "avatar": null,
+      "specialty": "Neurology",
+      "status": "Active",
+      "patients": { "current": 5, "max": 10 }
+    },
+    {
+      "id": "d4",
+      "name": "Dr. Riya Banerjee",
+      "cabin": "Cabin 201",
+      "avatar": null,
+      "specialty": "Pediatrics",
+      "status": "Unavailable",
+      "patients": { "current": 9, "max": 12 }
+    }
+  ],
+  "recentActivity": [
+    {
+      "id": "a1",
+      "tone": "success",
+      "text": "New appointment booked for Debarati Sen with Cardiology.",
+      "timestamp": "09:15 AM"
+    },
+    {
+      "id": "a2",
+      "tone": "info",
+      "text": "Invoice #INV-9842 paid by Nandita Roy.",
+      "timestamp": "08:45 AM"
+    },
+    {
+      "id": "a3",
+      "tone": "warning",
+      "text": "Patient check-in: Subhajit Banerjee (ID: PAT-8832).",
+      "timestamp": "08:20 AM"
+    },
+    {
+      "id": "a4",
+      "tone": "primary",
+      "text": "Weekly lab report generated and uploaded to system.",
+      "timestamp": "Yesterday, 06:30 PM"
+    }
+  ]
+}

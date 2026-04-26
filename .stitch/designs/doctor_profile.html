@@ -1,0 +1,171 @@
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#0d6e6e",
+                        "background-light": "#f6f8f8",
+                        "background-dark": "#112121",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "1rem",
+                        "xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<title>CarePlus Doctor Profile</title>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100">
+<div class="relative flex h-screen w-full flex-col overflow-x-hidden">
+<!-- Header Hero Section -->
+<div class="relative h-64 w-full bg-gradient-to-b from-primary to-primary/80 flex flex-col items-center pt-12">
+<div class="absolute top-4 left-4 flex w-full justify-between pr-8">
+<button class="flex items-center justify-center size-10 rounded-full bg-white/20 text-white backdrop-blur-md">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<button class="flex items-center justify-center size-10 rounded-full bg-white/20 text-white backdrop-blur-md">
+<span class="material-symbols-outlined">share</span>
+</button>
+</div>
+<div class="relative mt-4">
+<div class="size-32 rounded-full border-4 border-white overflow-hidden shadow-xl bg-slate-200" data-alt="Professional portrait of a female cardiologist smiling" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCUMKXKudTCL3nzLuNWex4wbHqQJA7wCyuivsP_jjVOdtj3ACeK4EBisr2pZ_DD017N1HKjRTaEziieZTs_2prE0K71UjcMQ6jw6ndEkNKvd_c7A26QLowkfKgEhnOHEuMynuSiL5z9IeL-Hcxnx1QaC-1CroyXMsSqc0QdClcd-wgPV9eimMXYhBNFFT1JYpG2Lb4ASAJ2QwjPiFsN8Yy8yk7SB7cFGeiZ0aaNmQF8Vg7T23A9Ogdi87wCs0MZUi0HuUBXkcDoHCk"); background-size: cover;'>
+</div>
+<div class="absolute bottom-1 right-1 size-6 bg-green-500 border-2 border-white rounded-full"></div>
+</div>
+</div>
+<!-- Doctor Info Card (Overlapping) -->
+<div class="relative -mt-12 px-4 pb-4">
+<div class="bg-white dark:bg-slate-900 rounded-xl p-6 shadow-sm flex flex-col items-center text-center">
+<h1 class="text-2xl font-bold text-slate-900 dark:text-white">Dr. Sarah Johnson</h1>
+<p class="text-primary font-semibold mt-1">MBBS, MD - Cardiology</p>
+<div class="flex items-center gap-2 mt-2 text-slate-500 dark:text-slate-400 text-sm">
+<span class="material-symbols-outlined text-sm">location_on</span>
+<span>CarePlus City Branch, New York</span>
+</div>
+<!-- Quick Stats -->
+<div class="flex gap-8 mt-6 w-full justify-center border-t border-slate-100 dark:border-slate-800 pt-4">
+<div class="flex flex-col">
+<span class="text-slate-400 text-xs uppercase tracking-wider font-bold">Experience</span>
+<span class="text-slate-900 dark:text-white font-bold">12 Years</span>
+</div>
+<div class="w-px h-8 bg-slate-100 dark:bg-slate-800 self-center"></div>
+<div class="flex flex-col">
+<span class="text-slate-400 text-xs uppercase tracking-wider font-bold">Patients</span>
+<span class="text-slate-900 dark:text-white font-bold">2.5k+</span>
+</div>
+<div class="w-px h-8 bg-slate-100 dark:bg-slate-800 self-center"></div>
+<div class="flex flex-col">
+<span class="text-slate-400 text-xs uppercase tracking-wider font-bold">Rating</span>
+<span class="text-slate-900 dark:text-white font-bold flex items-center gap-1">4.9 <span class="material-symbols-outlined text-yellow-400 text-[16px] fill-1">star</span></span>
+</div>
+</div>
+</div>
+</div>
+<!-- Segmented Control Tabs -->
+<div class="px-4 py-2">
+<div class="flex h-12 items-center justify-center rounded-xl bg-slate-200/50 dark:bg-slate-800/50 p-1">
+<button class="flex h-full grow items-center justify-center rounded-lg px-2 text-slate-500 dark:text-slate-400 text-sm font-semibold">
+                    About
+                </button>
+<button class="flex h-full grow items-center justify-center rounded-lg px-2 bg-white dark:bg-primary shadow-sm text-primary dark:text-white text-sm font-bold">
+                    Schedule
+                </button>
+<button class="flex h-full grow items-center justify-center rounded-lg px-2 text-slate-500 dark:text-slate-400 text-sm font-semibold">
+                    Reviews
+                </button>
+</div>
+</div>
+<!-- Schedule Content -->
+<div class="flex-1 overflow-y-auto px-4 pb-32">
+<div class="flex flex-col gap-6 mt-4">
+<!-- Date Selector -->
+<div>
+<div class="flex items-center justify-between mb-3">
+<h3 class="text-slate-900 dark:text-white font-bold text-lg">Select Date</h3>
+<span class="text-primary text-sm font-semibold">October 2023</span>
+</div>
+<div class="flex gap-3 overflow-x-auto pb-2 scrollbar-hide">
+<div class="flex flex-col items-center justify-center min-w-[60px] h-20 rounded-xl bg-primary text-white shadow-md shadow-primary/20">
+<span class="text-xs opacity-80">Mon</span>
+<span class="text-lg font-bold">12</span>
+</div>
+<div class="flex flex-col items-center justify-center min-w-[60px] h-20 rounded-xl bg-white dark:bg-slate-800 text-slate-900 dark:text-white border border-slate-100 dark:border-slate-800">
+<span class="text-xs text-slate-400">Tue</span>
+<span class="text-lg font-bold">13</span>
+</div>
+<div class="flex flex-col items-center justify-center min-w-[60px] h-20 rounded-xl bg-white dark:bg-slate-800 text-slate-900 dark:text-white border border-slate-100 dark:border-slate-800">
+<span class="text-xs text-slate-400">Wed</span>
+<span class="text-lg font-bold">14</span>
+</div>
+<div class="flex flex-col items-center justify-center min-w-[60px] h-20 rounded-xl bg-white dark:bg-slate-800 text-slate-900 dark:text-white border border-slate-100 dark:border-slate-800 opacity-50">
+<span class="text-xs text-slate-400">Thu</span>
+<span class="text-lg font-bold">15</span>
+</div>
+<div class="flex flex-col items-center justify-center min-w-[60px] h-20 rounded-xl bg-white dark:bg-slate-800 text-slate-900 dark:text-white border border-slate-100 dark:border-slate-800">
+<span class="text-xs text-slate-400">Fri</span>
+<span class="text-lg font-bold">16</span>
+</div>
+</div>
+</div>
+<!-- Time Slot Section: Morning -->
+<div>
+<h3 class="text-slate-900 dark:text-white font-bold text-base mb-3 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">light_mode</span> Morning Slots
+                    </h3>
+<div class="grid grid-cols-3 gap-3">
+<button class="py-3 px-2 rounded-lg bg-primary/10 text-primary border border-primary/20 font-semibold text-sm">09:00 AM</button>
+<button class="py-3 px-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-400 border border-transparent font-semibold text-sm cursor-not-allowed">09:30 AM</button>
+<button class="py-3 px-2 rounded-lg bg-primary/10 text-primary border border-primary/20 font-semibold text-sm">10:00 AM</button>
+<button class="py-3 px-2 rounded-lg bg-primary/10 text-primary border border-primary/20 font-semibold text-sm">10:30 AM</button>
+<button class="py-3 px-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-400 border border-transparent font-semibold text-sm cursor-not-allowed">11:00 AM</button>
+<button class="py-3 px-2 rounded-lg bg-primary text-white border border-primary font-semibold text-sm shadow-md shadow-primary/30">11:30 AM</button>
+</div>
+</div>
+<!-- Time Slot Section: Afternoon -->
+<div>
+<h3 class="text-slate-900 dark:text-white font-bold text-base mb-3 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">sunny</span> Afternoon Slots
+                    </h3>
+<div class="grid grid-cols-3 gap-3">
+<button class="py-3 px-2 rounded-lg bg-primary/10 text-primary border border-primary/20 font-semibold text-sm">02:00 PM</button>
+<button class="py-3 px-2 rounded-lg bg-primary/10 text-primary border border-primary/20 font-semibold text-sm">02:30 PM</button>
+<button class="py-3 px-2 rounded-lg bg-primary/10 text-primary border border-primary/20 font-semibold text-sm">03:00 PM</button>
+<button class="py-3 px-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-400 border border-transparent font-semibold text-sm cursor-not-allowed">03:30 PM</button>
+<button class="py-3 px-2 rounded-lg bg-primary/10 text-primary border border-primary/20 font-semibold text-sm">04:00 PM</button>
+<button class="py-3 px-2 rounded-lg bg-primary/10 text-primary border border-primary/20 font-semibold text-sm">04:30 PM</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Sticky Footer CTA -->
+<div class="fixed bottom-0 left-0 right-0 p-4 bg-white/80 dark:bg-slate-900/80 backdrop-blur-lg border-t border-slate-100 dark:border-slate-800 flex items-center gap-4">
+<div class="flex flex-col">
+<span class="text-slate-400 text-xs font-bold uppercase">Price</span>
+<span class="text-slate-900 dark:text-white text-xl font-extrabold">$150</span>
+</div>
+<button class="flex-1 bg-primary hover:bg-primary/90 text-white h-14 rounded-xl font-bold text-lg flex items-center justify-center gap-2 shadow-lg shadow-primary/20">
+                Book Appointment
+            </button>
+</div>
+</div>
+</body></html>

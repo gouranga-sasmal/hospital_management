@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Add New Doctor — Apollo HMS</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-size:13px;background:#f0f5f0;color:#111827}
+
+/* ── SHELL ── */
+.shell{display:flex;min-height:100vh}
+
+/* ── SIDEBAR ── */
+.sidebar{width:200px;background:#0a3d35;flex-shrink:0;display:flex;flex-direction:column;position:sticky;top:0;height:100vh}
+.logo-area{padding:16px 16px 14px;border-bottom:1px solid rgba(255,255,255,0.08)}
+.logo-mark{width:32px;height:32px;background:#1D9E75;border-radius:7px;display:flex;align-items:center;justify-content:center;margin-bottom:8px}
+.logo-mark svg{width:16px;height:16px;fill:white}
+.logo-name{font-size:12px;font-weight:600;color:white}
+.logo-sub{font-size:10px;color:rgba(255,255,255,0.4);margin-top:1px}
+.nav{padding:10px 0;flex:1;overflow-y:auto}
+.nav-item{display:flex;align-items:center;gap:9px;padding:9px 16px;font-size:12px;color:rgba(255,255,255,0.5);cursor:pointer;transition:all .12s;border-left:2px solid transparent}
+.nav-item svg{width:14px;height:14px;fill:currentColor;flex-shrink:0}
+.nav-item:hover{color:rgba(255,255,255,0.8);background:rgba(255,255,255,0.05)}
+.nav-item.active{color:white;background:rgba(255,255,255,0.1);border-left-color:#1D9E75}
+.nav-foot{padding:12px 16px;border-top:1px solid rgba(255,255,255,0.08);display:flex;align-items:center;gap:8px}
+.av{width:28px;height:28px;border-radius:50%;background:#1D9E75;color:white;font-size:10px;font-weight:600;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+
+/* ── MAIN ── */
+.main{flex:1;display:flex;flex-direction:column;min-width:0}
+.topbar{height:52px;background:#fff;border-bottom:1px solid #e5e7eb;display:flex;align-items:center;padding:0 24px;gap:10px;position:sticky;top:0;z-index:10}
+.bc{font-size:12px;color:#6b7280;display:flex;align-items:center;gap:6px}
+.bc-sep{opacity:.4}
+.bc-cur{color:#111827;font-weight:500}
+.topbar-r{margin-left:auto;display:flex;align-items:center;gap:10px}
+.branch-pill{font-size:11px;background:#f3f4f6;border:1px solid #e5e7eb;padding:4px 11px;border-radius:20px;color:#6b7280}
+
+/* ── PAGE ── */
+.page{padding:24px;overflow-y:auto}
+.page-hdr{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:22px}
+.page-title{font-size:18px;font-weight:600;color:#111827}
+.page-sub{font-size:12px;color:#9ca3af;margin-top:3px}
+.hdr-btns{display:flex;gap:8px}
+.btn-draft{padding:8px 16px;border:1px solid #d1d5db;border-radius:8px;background:#fff;font-size:13px;color:#374151;cursor:pointer;font-weight:500}
+.btn-draft:hover{background:#f9fafb}
+.btn-publish{padding:8px 18px;border:none;border-radius:8px;background:#0F6E56;color:white;font-size:13px;font-weight:600;cursor:pointer}
+.btn-publish:hover{background:#0a5a47}
+
+/* ── LAYOUT ── */
+.layout{display:grid;grid-template-columns:1fr 300px;gap:16px;align-items:start}
+.col-main{display:flex;flex-direction:column;gap:14px}
+.col-side{display:flex;flex-direction:column;gap:14px;position:sticky;top:76px}
+
+/* ── CARDS ── */
+.card{background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:20px}
+.sec{font-size:10px;font-weight:600;color:#9ca3af;text-transform:uppercase;letter-spacing:.07em;margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid #f3f4f6;display:flex;align-items:center;justify-content:space-between}
+.sec-badge{font-size:10px;font-weight:500;padding:2px 8px;border-radius:20px;background:#E1F5EE;color:#085041;text-transform:none;letter-spacing:0}
+
+/* ── FORM ELEMENTS ── */
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+.g4{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:10px}
+.field{display:flex;flex-direction:column;gap:5px}
+.field label{font-size:11px;font-weight:500;color:#374151}
+.field input,.field select,.field textarea{height:36px;border:1px solid #d1d5db;border-radius:8px;padding:0 11px;font-size:13px;background:#fff;color:#111827;width:100%;font-family:inherit;transition:border-color .12s}
+.field textarea{height:80px;padding:9px 11px;resize:none;line-height:1.5}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:#0F6E56;box-shadow:0 0 0 3px rgba(15,110,86,0.1)}
+.field input::placeholder{color:#9ca3af}
+.field-hint{font-size:10px;color:#9ca3af;margin-top:3px}
+
+/* ── PHOTO UPLOAD ── */
+.photo-row{display:flex;align-items:flex-start;gap:18px;margin-bottom:16px}
+.photo-upload{width:96px;height:96px;border-radius:50%;border:2px dashed #d1d5db;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;background:#f9fafb;flex-shrink:0;transition:all .15s}
+.photo-upload:hover{border-color:#0F6E56;background:#E1F5EE}
+.photo-upload.has-photo{border-color:#0F6E56;background:#E1F5EE;border-style:solid}
+.photo-upload svg{width:22px;height:22px;fill:#9ca3af}
+.photo-upload.has-photo svg{fill:#0F6E56}
+.photo-upload span{font-size:10px;color:#9ca3af;margin-top:5px;text-align:center;line-height:1.3}
+.photo-upload.has-photo span{color:#0F6E56}
+.photo-fields{flex:1;display:flex;flex-direction:column;gap:12px}
+
+/* ── GENDER SWITCH ── */
+.gender-sw{display:flex;background:#f3f4f6;border-radius:8px;padding:3px;gap:2px;height:36px}
+.g-opt{flex:1;border:none;background:transparent;border-radius:6px;font-size:12px;font-weight:500;cursor:pointer;color:#6b7280;transition:all .12s}
+.g-opt.active{background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.1);border:1px solid #e5e7eb}
+.g-opt.m.active{color:#185FA5}
+.g-opt.f.active{color:#993556}
+.g-opt.o.active{color:#534AB7}
+
+/* ── TAG INPUT ── */
+.tag-wrap{display:flex;flex-wrap:wrap;gap:5px;border:1px solid #d1d5db;border-radius:8px;padding:6px 9px;min-height:38px;cursor:text;background:#fff;transition:border-color .12s}
+.tag-wrap:focus-within{border-color:#0F6E56;box-shadow:0 0 0 3px rgba(15,110,86,.1)}
+.tag{display:inline-flex;align-items:center;gap:4px;background:#E1F5EE;border:1px solid #5DCAA5;border-radius:20px;padding:3px 9px;font-size:11px;color:#085041;white-space:nowrap}
+.tag .rm{background:none;border:none;cursor:pointer;color:#0F6E56;font-size:13px;padding:0;line-height:1;font-weight:500}
+.tag-inp{border:none;outline:none;font-size:12px;color:#111827;min-width:80px;background:transparent;height:22px}
+
+/* ── SCHEDULE SECTION ── */
+.sched-mode-toggle{display:flex;background:#f3f4f6;border-radius:10px;padding:4px;gap:3px;margin-bottom:18px}
+.smt-btn{flex:1;padding:9px 10px;border:none;background:transparent;border-radius:7px;font-size:12px;font-weight:500;color:#6b7280;cursor:pointer;transition:all .15s;display:flex;align-items:center;justify-content:center;gap:6px}
+.smt-btn svg{width:13px;height:13px;fill:currentColor;flex-shrink:0}
+.smt-btn.active{background:#fff;color:#0F6E56;box-shadow:0 1px 4px rgba(0,0,0,.1);border:1px solid #e5e7eb}
+
+/* ── WEEKLY SCHEDULE ── */
+.week-grid{display:flex;flex-direction:column;gap:0;border:1px solid #e5e7eb;border-radius:10px;overflow:hidden}
+.week-row{border-bottom:1px solid #f3f4f6}
+.week-row:last-child{border-bottom:none}
+.week-row-hdr{display:flex;align-items:center;gap:0;padding:0;background:#fff;min-height:52px}
+.week-day-name{width:120px;flex-shrink:0;padding:14px 16px;font-size:13px;font-weight:500;color:#374151;border-right:1px solid #f3f4f6}
+.week-row.active .week-day-name{color:#0F6E56;font-weight:600}
+.week-time-area{flex:1;padding:10px 14px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.week-off-label{font-size:12px;color:#9ca3af;font-style:italic}
+.week-time-group{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.week-time-group label{font-size:11px;color:#6b7280;font-weight:500;white-space:nowrap}
+.week-time-group input[type=time]{height:32px;border:1px solid #d1d5db;border-radius:6px;padding:0 8px;font-size:12px;background:#fff;color:#111827;width:108px;cursor:pointer}
+.week-time-group input[type=time]:focus{outline:none;border-color:#0F6E56;box-shadow:0 0 0 2px rgba(15,110,86,.1)}
+.week-time-group input[type=number]{height:32px;border:1px solid #d1d5db;border-radius:6px;padding:0 8px;font-size:12px;background:#fff;color:#111827;width:64px}
+.week-time-group input[type=number]:focus{outline:none;border-color:#0F6E56;box-shadow:0 0 0 2px rgba(15,110,86,.1)}
+.week-sep{font-size:12px;color:#9ca3af;padding:0 2px}
+.week-slots-badge{font-size:11px;font-weight:500;padding:3px 8px;border-radius:20px;background:#E1F5EE;color:#0F6E56;border:1px solid #5DCAA5;white-space:nowrap;margin-left:4px}
+.week-toggle-area{width:64px;flex-shrink:0;display:flex;align-items:center;justify-content:center;border-left:1px solid #f3f4f6;align-self:stretch}
+.tog{width:40px;height:22px;border-radius:11px;background:#e5e7eb;position:relative;cursor:pointer;transition:background .15s;border:none;flex-shrink:0}
+.tog.on{background:#0F6E56}
+.tog-knob{position:absolute;top:2px;left:2px;width:18px;height:18px;border-radius:50%;background:#fff;transition:transform .15s;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.tog.on .tog-knob{transform:translateX(18px)}
+.week-row.active .week-row-hdr{background:#f0fdf4}
+
+/* ── MONTHLY / DATE PICKER SCHEDULE ── */
+.month-layout{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+.cal-wrap{border:1px solid #e5e7eb;border-radius:10px;overflow:hidden}
+.cal-nav-bar{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;background:#f9fafb;border-bottom:1px solid #e5e7eb}
+.cal-nav-btn{width:28px;height:28px;border:1px solid #e5e7eb;border-radius:6px;background:#fff;color:#374151;cursor:pointer;font-size:16px;display:flex;align-items:center;justify-content:center;transition:all .12s}
+.cal-nav-btn:hover{border-color:#0F6E56;color:#0F6E56}
+.cal-month-lbl{font-size:13px;font-weight:600;color:#111827}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:0}
+.cal-dhdr{text-align:center;font-size:10px;color:#9ca3af;padding:8px 0;font-weight:600;background:#f9fafb;border-bottom:1px solid #f3f4f6}
+.cal-cell{text-align:center;padding:9px 0;font-size:12px;color:#374151;cursor:pointer;transition:all .1s;border-bottom:1px solid #f9fafb;user-select:none;position:relative}
+.cal-cell:hover{background:#f0fdf4;color:#0F6E56}
+.cal-cell.sel{background:#0F6E56;color:#fff;font-weight:600}
+.cal-cell.sel:hover{background:#0a5a47}
+.cal-cell.today{font-weight:600;color:#0F6E56}
+.cal-cell.today::after{content:'';position:absolute;bottom:3px;left:50%;transform:translateX(-50%);width:4px;height:4px;border-radius:50%;background:#0F6E56}
+.cal-cell.today.sel::after{background:#fff}
+.cal-cell.other-m{color:#d1d5db;cursor:default;pointer-events:none}
+.cal-cell.past{color:#d1d5db;cursor:default;pointer-events:none}
+.month-settings{display:flex;flex-direction:column;gap:12px}
+.month-settings-title{font-size:12px;font-weight:600;color:#374151;margin-bottom:4px}
+.sel-dates-area{background:#f9fafb;border:1px solid #e5e7eb;border-radius:8px;padding:12px;min-height:80px}
+.sel-dates-label{font-size:11px;font-weight:500;color:#6b7280;margin-bottom:8px}
+.sel-dates-chips{display:flex;flex-wrap:wrap;gap:5px}
+.date-chip{display:inline-flex;align-items:center;gap:4px;background:#E1F5EE;border:1px solid #5DCAA5;border-radius:20px;padding:3px 9px;font-size:11px;color:#085041}
+.date-chip button{background:none;border:none;cursor:pointer;color:#0F6E56;font-size:13px;padding:0;line-height:1;font-weight:600}
+.date-chip button:hover{color:#A32D2D}
+.no-dates-msg{font-size:12px;color:#9ca3af;font-style:italic}
+.time-settings-card{background:#f0fdf4;border:1px solid #5DCAA5;border-radius:8px;padding:14px}
+.time-settings-card .ts-title{font-size:12px;font-weight:600;color:#085041;margin-bottom:12px;display:flex;align-items:center;gap:6px}
+.time-settings-card .ts-title svg{width:14px;height:14px;fill:#0F6E56}
+.time-settings-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+.time-settings-grid .field label{color:#374151}
+.time-settings-grid .field input{height:34px;border-color:#5DCAA5;background:#fff}
+.time-settings-grid .field input:focus{border-color:#0F6E56}
+.slots-summary-box{background:#fff;border:1px solid #5DCAA5;border-radius:6px;padding:10px 12px;font-size:12px;color:#085041;line-height:1.7}
+.slots-summary-box strong{font-weight:600;color:#0a3d35}
+.slots-preview-row{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}
+.slot-pill{font-size:10px;padding:2px 7px;border-radius:20px;background:#E1F5EE;border:1px solid #5DCAA5;color:#085041;font-weight:500}
+.slot-more-txt{font-size:10px;color:#9ca3af;align-self:center}
+
+/* ── BRANCH CHECKBOXES ── */
+.branch-list{display:flex;flex-direction:column;gap:7px}
+.branch-item{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid #e5e7eb;border-radius:8px;cursor:pointer;background:#fff;transition:all .12s;user-select:none}
+.branch-item:hover{border-color:#0F6E56;background:#f0fdf4}
+.branch-item.checked{border-color:#0F6E56;background:#f0fdf4}
+.branch-item input[type=checkbox]{accent-color:#0F6E56;width:15px;height:15px;flex-shrink:0;cursor:pointer}
+.branch-info{flex:1}
+.branch-name{font-size:13px;font-weight:500;color:#111827}
+.branch-loc{font-size:11px;color:#9ca3af;margin-top:1px}
+
+/* ── PREVIEW SIDEBAR ── */
+.preview-card{background:#f9fafb;border:1px solid #e5e7eb;border-radius:10px;padding:14px}
+.prev-doc-hdr{display:flex;align-items:center;gap:12px;margin-bottom:12px;padding-bottom:12px;border-bottom:1px solid #e5e7eb}
+.prev-av{width:44px;height:44px;border-radius:50%;background:#0F6E56;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:600;color:white;flex-shrink:0;font-family:inherit}
+.prev-name{font-size:14px;font-weight:600;color:#111827}
+.prev-spec{font-size:11px;color:#9ca3af;margin-top:2px}
+.prev-row{display:flex;justify-content:space-between;align-items:center;padding:5px 0;font-size:12px}
+.prev-row:not(:last-child){border-bottom:1px solid #f3f4f6}
+.prev-lbl{color:#9ca3af;flex-shrink:0}
+.prev-val{color:#111827;font-weight:500;text-align:right;max-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* ── STATUS SWITCH ── */
+.status-sw{display:flex;background:#f3f4f6;border-radius:8px;padding:3px;gap:2px;margin-bottom:10px}
+.ss-btn{flex:1;padding:7px;border:none;background:transparent;border-radius:6px;font-size:12px;font-weight:500;cursor:pointer;color:#6b7280;transition:all .12s}
+.ss-btn.active.pub{background:#0F6E56;color:white}
+.ss-btn.active.drf{background:#185FA5;color:white}
+.status-info{font-size:11px;color:#6b7280;line-height:1.6;padding:8px 10px;background:#f9fafb;border-radius:6px;border:1px solid #f3f4f6}
+
+/* ── CHECKLIST ── */
+.checklist{display:flex;flex-direction:column;gap:8px}
+.check-item{display:flex;align-items:center;gap:9px;font-size:12px;color:#9ca3af;transition:color .15s}
+.check-item.done{color:#111827}
+.check-dot{width:20px;height:20px;border-radius:50%;border:2px solid #d1d5db;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all .15s}
+.check-item.done .check-dot{background:#0F6E56;border-color:#0F6E56}
+.check-dot svg{width:10px;height:10px;opacity:0;transition:opacity .15s}
+.check-item.done .check-dot svg{opacity:1}
+
+/* ── FEE ROW ── */
+.pfx{position:relative}
+.pfx-sym{position:absolute;left:11px;top:50%;transform:translateY(-50%);font-size:13px;color:#6b7280;pointer-events:none;z-index:1}
+.pfx input{padding-left:24px}
+</style>
+</head>
+<body>
+<div class="shell">
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+  <div class="logo-area">
+    <div class="logo-mark"><svg viewBox="0 0 16 16"><path d="M8 1a7 7 0 100 14A7 7 0 008 1zm1 4H7v3H4v2h3v3h2v-3h3V8H9V5z"/></svg></div>
+    <div class="logo-name">Apollo HMS</div>
+    <div class="logo-sub">Admin Panel</div>
+  </div>
+  <div class="nav">
+    <div class="nav-item"><svg viewBox="0 0 16 16"><path d="M2 2h5v5H2zm7 0h5v5H9zm-7 7h5v5H2zm7 0h5v5H9z"/></svg>Dashboard</div>
+    <div class="nav-item active"><svg viewBox="0 0 16 16"><path d="M8 1a3 3 0 100 6 3 3 0 000-6zm-5 9a1 1 0 011-1h8a1 1 0 011 1v1c0 2-2 3-5 3s-5-1-5-3v-1z"/></svg>Doctor Manager</div>
+    <div class="nav-item"><svg viewBox="0 0 16 16"><path d="M8 1a3 3 0 100 6 3 3 0 000-6zm-5 8h10v1c0 2-2 4-5 4s-5-2-5-4V9z"/></svg>Patients</div>
+    <div class="nav-item"><svg viewBox="0 0 16 16"><path d="M3 1h10a1 1 0 011 1v12a1 1 0 01-1 1H3a1 1 0 01-1-1V2a1 1 0 011-1zm1 3v1h8V4H4zm0 3v1h8V7H4zm0 3v1h5v-1H4z"/></svg>Appointments</div>
+    <div class="nav-item"><svg viewBox="0 0 16 16"><path d="M2 2h12v3H2zm1 5h3v7H3zm4 0h3v7H7zm4 0h2v7h-2z"/></svg>Today's Queue</div>
+    <div class="nav-item"><svg viewBox="0 0 16 16"><path d="M2 2h12v12H2zm3 3v6h2V5H5zm4 3v3h2V8H9z"/></svg>Billing</div>
+    <div class="nav-item"><svg viewBox="0 0 16 16"><path d="M1 12h2v2H1zm3-4h2v6H4zm3-3h2v9H7zm3-4h2v13h-2z"/></svg>Reports</div>
+  </div>
+  <div class="nav-foot">
+    <div class="av">AP</div>
+    <div>
+      <div style="font-size:11px;color:rgba(255,255,255,0.85);font-weight:500">Admin Prasad</div>
+      <div style="font-size:10px;color:rgba(255,255,255,0.4)">Branch Admin</div>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+  <div class="topbar">
+    <div class="bc">
+      <span>Doctor Manager</span>
+      <span class="bc-sep">/</span>
+      <span class="bc-cur">Add new doctor</span>
+    </div>
+    <div class="topbar-r">
+      <div class="branch-pill">Apollo Haldia Branch</div>
+      <div class="av" style="width:28px;height:28px;font-size:10px">AP</div>
+    </div>
+  </div>
+
+  <div class="page">
+    <div class="page-hdr">
+      <div>
+        <div class="page-title">Add new doctor</div>
+        <div class="page-sub">Fill in all sections and configure the availability schedule before publishing</div>
+      </div>
+      <div class="hdr-btns">
+        <button class="btn-draft">Save as draft</button>
+        <button class="btn-publish">Publish doctor</button>
+      </div>
+    </div>
+
+    <div class="layout">
+      <div class="col-main">
+
+        <!-- ── SECTION 1: BASIC INFO ── -->
+        <div class="card">
+          <div class="sec">Basic information</div>
+          <div class="photo-row">
+            <div class="photo-upload" id="photo-btn" onclick="togglePhoto()">
+              <svg viewBox="0 0 24 24"><path d="M12 2a5 5 0 100 10A5 5 0 0012 2zm-7 18a7 7 0 0114 0H5z"/></svg>
+              <span>Upload photo</span>
+            </div>
+            <div class="photo-fields">
+              <div class="g2">
+                <div class="field">
+                  <label>First name</label>
+                  <input type="text" id="f-fname" placeholder="e.g. Sneha" oninput="updatePreview()">
+                </div>
+                <div class="field">
+                  <label>Last name</label>
+                  <input type="text" id="f-lname" placeholder="e.g. Sharma" oninput="updatePreview()">
+                </div>
+              </div>
+              <div class="g3">
+                <div class="field">
+                  <label>Gender</label>
+                  <div class="gender-sw">
+                    <button class="g-opt m active" onclick="setGender('Male',this)">Male</button>
+                    <button class="g-opt f" onclick="setGender('Female',this)">Female</button>
+                    <button class="g-opt o" onclick="setGender('Other',this)">Other</button>
+                  </div>
+                </div>
+                <div class="field">
+                  <label>Date of birth</label>
+                  <input type="date" id="f-dob">
+                </div>
+                <div class="field">
+                  <label>Experience (years)</label>
+                  <input type="number" id="f-exp" placeholder="e.g. 12" min="0" max="60" oninput="updatePreview()">
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="g2">
+            <div class="field">
+              <label>Phone number</label>
+              <input type="tel" id="f-phone" placeholder="+91 XXXXX XXXXX" oninput="updateChecklist()">
+            </div>
+            <div class="field">
+              <label>Email address</label>
+              <input type="email" id="f-email" placeholder="doctor@hospital.com">
+            </div>
+          </div>
+        </div>
+
+        <!-- ── SECTION 2: CREDENTIALS ── -->
+        <div class="card">
+          <div class="sec">Credentials &amp; specialty</div>
+          <div class="g2" style="margin-bottom:12px">
+            <div class="field">
+              <label>Specialty</label>
+              <select id="f-spec" onchange="updatePreview()">
+                <option value="">Select specialty</option>
+                <option>Cardiology</option>
+                <option>Orthopedics</option>
+                <option>Dermatology</option>
+                <option>Pediatrics</option>
+                <option>General Medicine</option>
+                <option>Neurology</option>
+                <option>Gynecology</option>
+                <option>Psychiatry</option>
+                <option>ENT</option>
+                <option>Ophthalmology</option>
+                <option>Dental</option>
+                <option>Oncology</option>
+                <option>Orthopedics</option>
+                <option>Endocrinology</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Medical registration number</label>
+              <input type="text" id="f-reg" placeholder="e.g. MCI-12345">
+            </div>
+          </div>
+          <div class="field" style="margin-bottom:12px">
+            <label>Qualifications — press Enter after each</label>
+            <div class="tag-wrap" id="qual-wrap" onclick="document.getElementById('qi').focus()">
+              <span class="tag">MBBS<button class="rm" onclick="rmTag(event,this)">&#215;</button></span>
+              <span class="tag">MD Cardiology<button class="rm" onclick="rmTag(event,this)">&#215;</button></span>
+              <input class="tag-inp" id="qi" placeholder="Add qualification..." onkeydown="addTag(event,'qual-wrap','qi')">
+            </div>
+          </div>
+          <div class="g2">
+            <div class="field">
+              <label>Languages spoken — press Enter after each</label>
+              <div class="tag-wrap" id="lang-wrap" onclick="document.getElementById('li').focus()">
+                <span class="tag">Bengali<button class="rm" onclick="rmTag(event,this)">&#215;</button></span>
+                <span class="tag">English<button class="rm" onclick="rmTag(event,this)">&#215;</button></span>
+                <input class="tag-inp" id="li" placeholder="Add language..." onkeydown="addTag(event,'lang-wrap','li')">
+              </div>
+            </div>
+            <div class="field">
+              <label>Short bio (shown to patients)</label>
+              <textarea id="f-bio" placeholder="Brief professional summary, specialisations, awards..." maxlength="250"></textarea>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── SECTION 3: AVAILABILITY SCHEDULE ── -->
+        <div class="card">
+          <div class="sec">
+            Availability schedule
+            <span class="sec-badge" id="sched-badge">Weekly recurring</span>
+          </div>
+
+          <!-- MODE TOGGLE -->
+          <div class="sched-mode-toggle">
+            <button class="smt-btn active" id="smt-weekly" onclick="switchMode('weekly')">
+              <svg viewBox="0 0 16 16"><path d="M1 2h14v12H1zm0 4h14M5 2v12M11 2v12" stroke="currentColor" stroke-width="1.2" fill="none" stroke-linecap="round"/></svg>
+              Weekly recurring days
+            </button>
+            <button class="smt-btn" id="smt-monthly" onclick="switchMode('monthly')">
+              <svg viewBox="0 0 16 16"><path d="M1 2h14v12H1zm0 4h14M4 0v4M12 0v4" stroke="currentColor" stroke-width="1.2" fill="none" stroke-linecap="round"/></svg>
+              Specific dates (monthly)
+            </button>
+          </div>
+
+          <!-- ── WEEKLY VIEW ── -->
+          <div id="weekly-view">
+            <div style="font-size:12px;color:#6b7280;margin-bottom:12px;padding:10px 12px;background:#f9fafb;border-radius:8px;border:1px solid #f3f4f6;line-height:1.6">
+              Toggle each day on/off. Set the start time, end time, and max patients per slot for each active day. Slot duration is set in the Branch &amp; Fee section below.
+            </div>
+            <div class="week-grid" id="week-grid"></div>
+          </div>
+
+          <!-- ── MONTHLY / SPECIFIC DATES VIEW ── -->
+          <div id="monthly-view" style="display:none">
+            <div style="font-size:12px;color:#6b7280;margin-bottom:14px;padding:10px 12px;background:#f9fafb;border-radius:8px;border:1px solid #f3f4f6;line-height:1.6">
+              Click dates on the calendar to mark specific available days. Set a common start time, end time, and max patients per slot for all selected dates. You can clear individual dates using the chips below.
+            </div>
+            <div class="month-layout">
+              <!-- Calendar -->
+              <div>
+                <div class="cal-wrap">
+                  <div class="cal-nav-bar">
+                    <button class="cal-nav-btn" onclick="changeMonth(-1)">&#8249;</button>
+                    <span class="cal-month-lbl" id="cal-lbl">January 2025</span>
+                    <button class="cal-nav-btn" onclick="changeMonth(1)">&#8250;</button>
+                  </div>
+                  <div class="cal-grid" id="cal-grid"></div>
+                </div>
+                <div style="margin-top:10px">
+                  <div class="sel-dates-area">
+                    <div class="sel-dates-label">Selected dates</div>
+                    <div class="sel-dates-chips" id="sel-chips">
+                      <span class="no-dates-msg">No dates selected yet. Click dates on the calendar above.</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Time settings for monthly -->
+              <div class="month-settings">
+                <div class="time-settings-card">
+                  <div class="ts-title">
+                    <svg viewBox="0 0 16 16"><path d="M8 1a7 7 0 100 14A7 7 0 008 1zm.5 7.7V4h-1v5.2l3.1 1.8.5-.9L8.5 8.7z" fill="#0F6E56"/></svg>
+                    Time &amp; slot settings
+                  </div>
+                  <div class="time-settings-grid">
+                    <div class="field">
+                      <label>Start time</label>
+                      <input type="time" id="m-start" value="09:00" oninput="refreshMonthlySummary()">
+                    </div>
+                    <div class="field">
+                      <label>End time</label>
+                      <input type="time" id="m-end" value="17:00" oninput="refreshMonthlySummary()">
+                    </div>
+                    <div class="field">
+                      <label>Max patients / slot</label>
+                      <input type="number" id="m-max" value="10" min="1" max="100" oninput="refreshMonthlySummary()">
+                    </div>
+                    <div class="field">
+                      <label>Break start (optional)</label>
+                      <input type="time" id="m-break-start" value="13:00" oninput="refreshMonthlySummary()">
+                    </div>
+                  </div>
+                  <div class="slots-summary-box" id="monthly-summary">
+                    <div style="color:#9ca3af;font-style:italic">Select dates on the calendar to see slot calculations.</div>
+                  </div>
+                  <div class="slots-preview-row" id="monthly-slot-preview"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── SECTION 4: BRANCH & FEE ── -->
+        <div class="card">
+          <div class="sec">Branch assignment &amp; consultation fee</div>
+          <div class="g2">
+            <div class="field">
+              <label>Assign to branches</label>
+              <div class="branch-list" id="branch-list">
+                <label class="branch-item checked" id="b0">
+                  <input type="checkbox" checked onchange="updateBranch(0,this)">
+                  <div class="branch-info">
+                    <div class="branch-name">Apollo Haldia</div>
+                    <div class="branch-loc">Haldia, West Bengal</div>
+                  </div>
+                </label>
+                <label class="branch-item" id="b1">
+                  <input type="checkbox" onchange="updateBranch(1,this)">
+                  <div class="branch-info">
+                    <div class="branch-name">Apollo Kolkata</div>
+                    <div class="branch-loc">Salt Lake, Kolkata</div>
+                  </div>
+                </label>
+                <label class="branch-item" id="b2">
+                  <input type="checkbox" onchange="updateBranch(2,this)">
+                  <div class="branch-info">
+                    <div class="branch-name">Apollo Durgapur</div>
+                    <div class="branch-loc">City Centre, Durgapur</div>
+                  </div>
+                </label>
+              </div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:12px">
+              <div class="g2">
+                <div class="field">
+                  <label>Consultation fee (₹)</label>
+                  <div class="pfx">
+                    <span class="pfx-sym">₹</span>
+                    <input type="number" id="f-fee" placeholder="500" min="0" oninput="updatePreview()">
+                  </div>
+                </div>
+                <div class="field">
+                  <label>Slot duration</label>
+                  <select id="f-dur" onchange="buildWeekGrid();refreshMonthlySummary()">
+                    <option value="15">15 minutes</option>
+                    <option value="20">20 minutes</option>
+                    <option value="30" selected>30 minutes</option>
+                    <option value="45">45 minutes</option>
+                    <option value="60">60 minutes</option>
+                  </select>
+                </div>
+              </div>
+              <div class="field">
+                <label>Appointment mode</label>
+                <select>
+                  <option>In-person only</option>
+                  <option>Video call only</option>
+                  <option>Both in-person &amp; video</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>Max patients per day (overall cap)</label>
+                <input type="number" id="f-maxday" placeholder="e.g. 20" min="1" max="200">
+                <span class="field-hint">Leave blank to use per-slot limit only</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- ── RIGHT SIDEBAR ── -->
+      <div class="col-side">
+
+        <!-- Publishing status -->
+        <div class="card" style="padding:16px">
+          <div class="sec">Publishing status</div>
+          <div class="status-sw">
+            <button class="ss-btn active pub" id="ss-pub" onclick="setStatus('pub')">Publish now</button>
+            <button class="ss-btn drf" id="ss-drf" onclick="setStatus('drf')">Save as draft</button>
+          </div>
+          <div class="status-info" id="status-info">
+            Doctor profile will go live on the patient app immediately after saving.
+          </div>
+        </div>
+
+        <!-- Live preview -->
+        <div class="card" style="padding:16px">
+          <div class="sec">Live preview</div>
+          <div class="preview-card">
+            <div class="prev-doc-hdr">
+              <div class="prev-av" id="prev-av">?</div>
+              <div>
+                <div class="prev-name" id="prev-name">Doctor name</div>
+                <div class="prev-spec" id="prev-spec">Specialty not set</div>
+              </div>
+            </div>
+            <div class="prev-row"><span class="prev-lbl">Experience</span><span class="prev-val" id="prev-exp">—</span></div>
+            <div class="prev-row"><span class="prev-lbl">Consultation fee</span><span class="prev-val" id="prev-fee">—</span></div>
+            <div class="prev-row"><span class="prev-lbl">Schedule mode</span><span class="prev-val" id="prev-mode">Weekly</span></div>
+            <div class="prev-row"><span class="prev-lbl">Available days</span><span class="prev-val" id="prev-days">Mon, Wed, Fri, Sat</span></div>
+            <div class="prev-row"><span class="prev-lbl">Branches</span><span class="prev-val" id="prev-branch">Apollo Haldia</span></div>
+            <div class="prev-row"><span class="prev-lbl">Status</span><span class="prev-val" id="prev-status" style="color:#0F6E56">Will publish</span></div>
+          </div>
+        </div>
+
+        <!-- Checklist -->
+        <div class="card" style="padding:16px">
+          <div class="sec">Completion checklist</div>
+          <div class="checklist" id="checklist"></div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<script>
+const DAYS=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
+const DAY_S=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+const MONTHS_ARR=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const MONTHS_S=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+
+let dayState={
+  Monday:   {on:true, start:'09:00',end:'17:00',max:10,breakStart:'13:00',breakEnd:'14:00',useBreak:false},
+  Tuesday:  {on:false,start:'09:00',end:'17:00',max:10,breakStart:'13:00',breakEnd:'14:00',useBreak:false},
+  Wednesday:{on:true, start:'09:00',end:'17:00',max:10,breakStart:'13:00',breakEnd:'14:00',useBreak:false},
+  Thursday: {on:false,start:'09:00',end:'17:00',max:10,breakStart:'13:00',breakEnd:'14:00',useBreak:false},
+  Friday:   {on:true, start:'09:00',end:'17:00',max:10,breakStart:'13:00',breakEnd:'14:00',useBreak:false},
+  Saturday: {on:true, start:'09:00',end:'13:00',max:8, breakStart:'',    breakEnd:'',      useBreak:false},
+  Sunday:   {on:false,start:'09:00',end:'17:00',max:10,breakStart:'13:00',breakEnd:'14:00',useBreak:false}
+};
+let schedMode='weekly';
+let calYear=2025, calMonth=0;
+let selDates=[];
+let docGender='Male', docStatus='pub';
+let photoSet=false;
+
+function calcSlots(start,end){
+  const dur=parseInt(document.getElementById('f-dur').value)||30;
+  const [sh,sm]=start.split(':').map(Number);
+  const [eh,em]=end.split(':').map(Number);
+  const sM=sh*60+sm, eM=eh*60+em;
+  if(eM<=sM)return[];
+  const arr=[];
+  for(let m=sM;m+dur<=eM;m+=dur){
+    const h=Math.floor(m/60),min=m%60;
+    const ap=h>=12?'PM':'AM';
+    const hh=h>12?h-12:h===0?12:h;
+    arr.push(hh+':'+(min<10?'0':'')+min+' '+ap);
+  }
+  return arr;
+}
+
+function buildWeekGrid(){
+  const grid=document.getElementById('week-grid');
+  grid.innerHTML=DAYS.map(d=>{
+    const s=dayState[d];
+    const slots=s.on?calcSlots(s.start,s.end):[];
+    const cnt=slots.length;
+    const preview=slots.slice(0,4);
+    return`<div class="week-row${s.on?' active':''}" id="wr-${d}">
+      <div class="week-row-hdr">
+        <div class="week-day-name">${d}</div>
+        <div class="week-time-area" id="wta-${d}">
+          ${s.on?`
+            <div class="week-time-group">
+              <label>Start</label>
+              <input type="time" value="${s.start}" onchange="updDay('${d}','start',this.value)" title="Start time for ${d}">
+              <span class="week-sep">to</span>
+              <label>End</label>
+              <input type="time" value="${s.end}" onchange="updDay('${d}','end',this.value)" title="End time for ${d}">
+              <label style="margin-left:8px">Max / slot</label>
+              <input type="number" value="${s.max}" min="1" max="50" onchange="updDay('${d}','max',this.value)" title="Max patients per slot on ${d}" style="width:56px">
+              ${cnt>0?`<span class="week-slots-badge">${cnt} slots</span>`:''}
+            </div>
+            ${cnt>0?`<div class="slots-preview-row" style="margin-top:6px;width:100%">${preview.map(t=>`<span class="slot-pill">${t}</span>`).join('')}${cnt>4?`<span class="slot-more-txt">+${cnt-4} more</span>`:''}</div>`:''}
+          `:`<span class="week-off-label">Not available — toggle to enable</span>`}
+        </div>
+        <div class="week-toggle-area">
+          <button class="tog${s.on?' on':''}" onclick="toggleDay('${d}')" title="Toggle ${d}"><div class="tog-knob"></div></button>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+  updatePreview();
+  updateChecklist();
+}
+
+function toggleDay(d){
+  dayState[d].on=!dayState[d].on;
+  buildWeekGrid();
+}
+
+function updDay(d,field,val){
+  if(field==='max') dayState[d].max=parseInt(val)||1;
+  else dayState[d][field]=val;
+  buildWeekGrid();
+}
+
+function switchMode(mode){
+  schedMode=mode;
+  document.getElementById('weekly-view').style.display=mode==='weekly'?'block':'none';
+  document.getElementById('monthly-view').style.display=mode==='monthly'?'block':'none';
+  document.getElementById('smt-weekly').classList.toggle('active',mode==='weekly');
+  document.getElementById('smt-monthly').classList.toggle('active',mode==='monthly');
+  document.getElementById('sched-badge').textContent=mode==='weekly'?'Weekly recurring':'Specific dates';
+  updatePreview();
+  updateChecklist();
+}
+
+function renderCal(){
+  const grid=document.getElementById('cal-grid');
+  document.getElementById('cal-lbl').textContent=MONTHS_ARR[calMonth]+' '+calYear;
+  const dHdrs=['S','M','T','W','T','F','S'];
+  let html=dHdrs.map(d=>`<div class="cal-dhdr">${d}</div>`).join('');
+  const first=new Date(calYear,calMonth,1).getDay();
+  const dim=new Date(calYear,calMonth+1,0).getDate();
+  const prev=new Date(calYear,calMonth,0).getDate();
+  const today=new Date();
+  for(let i=0;i<first;i++) html+=`<div class="cal-cell other-m">${prev-first+1+i}</div>`;
+  for(let d=1;d<=dim;d++){
+    const ds=calYear+'-'+String(calMonth+1).padStart(2,'0')+'-'+String(d).padStart(2,'0');
+    const isSel=selDates.includes(ds);
+    const isToday=d===today.getDate()&&calMonth===today.getMonth()&&calYear===today.getFullYear();
+    let cls='cal-cell';
+    if(isSel) cls+=' sel';
+    else if(isToday) cls+=' today';
+    html+=`<div class="${cls}" onclick="toggleDate('${ds}')">${d}</div>`;
+  }
+  grid.innerHTML=html;
+}
+
+function toggleDate(ds){
+  const idx=selDates.indexOf(ds);
+  if(idx>=0) selDates.splice(idx,1);
+  else selDates.push(ds);
+  selDates.sort();
+  renderCal();
+  renderSelChips();
+  refreshMonthlySummary();
+  updatePreview();
+  updateChecklist();
+}
+
+function renderSelChips(){
+  const c=document.getElementById('sel-chips');
+  if(selDates.length===0){
+    c.innerHTML='<span class="no-dates-msg">No dates selected yet. Click dates on the calendar above.</span>';
+    return;
+  }
+  c.innerHTML=selDates.map(ds=>{
+    const [y,m,d]=ds.split('-');
+    return`<span class="date-chip">${parseInt(d)} ${MONTHS_S[parseInt(m)-1]} ${y}<button onclick="removeDate('${ds}')">&#215;</button></span>`;
+  }).join('');
+}
+
+function removeDate(ds){
+  selDates=selDates.filter(x=>x!==ds);
+  renderCal();renderSelChips();refreshMonthlySummary();updatePreview();updateChecklist();
+}
+
+function changeMonth(dir){
+  calMonth+=dir;
+  if(calMonth>11){calMonth=0;calYear++;}
+  if(calMonth<0){calMonth=11;calYear--;}
+  renderCal();
+}
+
+function refreshMonthlySummary(){
+  const start=document.getElementById('m-start').value;
+  const end=document.getElementById('m-end').value;
+  const max=parseInt(document.getElementById('m-max').value)||10;
+  const dur=parseInt(document.getElementById('f-dur').value)||30;
+  const slots=calcSlotsRaw(start,end,dur);
+  const cnt=slots.length;
+  const box=document.getElementById('monthly-summary');
+  const prow=document.getElementById('monthly-slot-preview');
+  if(selDates.length===0){
+    box.innerHTML='<div style="color:#9ca3af;font-style:italic">Select dates on the calendar to see slot calculations.</div>';
+    prow.innerHTML='';
+    return;
+  }
+  box.innerHTML=`<strong>${selDates.length} date${selDates.length>1?'s':''} selected</strong><br>
+    Hours: ${start} – ${end}<br>
+    Slot duration: ${dur} min &nbsp;·&nbsp; <strong>${cnt} slots per day</strong><br>
+    Max patients per slot: ${max} &nbsp;·&nbsp; Max per day: <strong>${cnt*max}</strong>`;
+  const preview=slots.slice(0,5);
+  prow.innerHTML=preview.map(t=>`<span class="slot-pill">${t}</span>`).join('')+(cnt>5?`<span class="slot-more-txt">+${cnt-5} more slots</span>`:'');
+}
+
+function calcSlotsRaw(start,end,dur){
+  if(!start||!end)return[];
+  const [sh,sm]=start.split(':').map(Number);
+  const [eh,em]=end.split(':').map(Number);
+  const sM=sh*60+sm,eM=eh*60+em;
+  if(eM<=sM)return[];
+  const arr=[];
+  for(let m=sM;m+dur<=eM;m+=dur){
+    const h=Math.floor(m/60),min=m%60;
+    const ap=h>=12?'PM':'AM';
+    const hh=h>12?h-12:h===0?12:h;
+    arr.push(hh+':'+(min<10?'0':'')+min+' '+ap);
+  }
+  return arr;
+}
+
+function setGender(g,btn){
+  docGender=g;
+  document.querySelectorAll('.gender-sw .g-opt').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+}
+
+function setStatus(s){
+  docStatus=s;
+  document.getElementById('ss-pub').classList.toggle('active',s==='pub');
+  document.getElementById('ss-drf').classList.toggle('active',s==='drf');
+  const info=document.getElementById('status-info');
+  const ps=document.getElementById('prev-status');
+  if(s==='pub'){
+    info.textContent='Doctor profile will go live on the patient app immediately after saving.';
+    ps.textContent='Will publish'; ps.style.color='#0F6E56';
+  } else {
+    info.textContent='Profile saved but hidden from patients. Publish manually when ready.';
+    ps.textContent='Draft only'; ps.style.color='#185FA5';
+  }
+}
+
+function addTag(e,wrapId,inputId){
+  if(e.key==='Enter'||e.key===','){
+    e.preventDefault();
+    const inp=document.getElementById(inputId);
+    const val=inp.value.trim().replace(',','');
+    if(!val)return;
+    const tag=document.createElement('span');
+    tag.className='tag';
+    tag.innerHTML=val+'<button class="rm" onclick="rmTag(event,this)">&#215;</button>';
+    const wrap=document.getElementById(wrapId);
+    wrap.insertBefore(tag,inp);
+    inp.value='';
+  }
+}
+function rmTag(e,btn){e.stopPropagation();btn.parentElement.remove();}
+
+function updateBranch(idx,cb){
+  const lbl=document.getElementById('b'+idx);
+  lbl.classList.toggle('checked',cb.checked);
+  updatePreview();
+  updateChecklist();
+}
+
+function togglePhoto(){
+  photoSet=!photoSet;
+  const btn=document.getElementById('photo-btn');
+  if(photoSet){
+    btn.classList.add('has-photo');
+    btn.innerHTML='<svg viewBox="0 0 24 24" style="width:22px;height:22px"><path d="M12 2a5 5 0 100 10A5 5 0 0012 2zm-7 18a7 7 0 0114 0H5z" fill="#0F6E56"/></svg><span>Photo set</span>';
+  } else {
+    btn.classList.remove('has-photo');
+    btn.innerHTML='<svg viewBox="0 0 24 24" style="width:22px;height:22px"><path d="M12 2a5 5 0 100 10A5 5 0 0012 2zm-7 18a7 7 0 0114 0H5z" fill="#9ca3af"/></svg><span>Upload photo</span>';
+  }
+}
+
+function updatePreview(){
+  const fn=document.getElementById('f-fname').value.trim();
+  const ln=document.getElementById('f-lname').value.trim();
+  const spec=document.getElementById('f-spec').value;
+  const exp=document.getElementById('f-exp').value;
+  const fee=document.getElementById('f-fee').value;
+  const name=(fn||ln)?`Dr. ${fn} ${ln}`.trim():'Doctor name';
+  const initials=((fn?fn[0]:'')+(ln?ln[0]:'')).toUpperCase()||'?';
+  document.getElementById('prev-av').textContent=initials;
+  document.getElementById('prev-name').textContent=name;
+  document.getElementById('prev-spec').textContent=spec||'Specialty not set';
+  document.getElementById('prev-exp').textContent=exp?exp+' yrs':'—';
+  document.getElementById('prev-fee').textContent=fee?'₹'+fee:'—';
+  document.getElementById('prev-mode').textContent=schedMode==='weekly'?'Weekly':'Specific dates';
+  if(schedMode==='weekly'){
+    const active=DAYS.filter(d=>dayState[d].on).map(d=>DAY_S[DAYS.indexOf(d)]);
+    document.getElementById('prev-days').textContent=active.length?active.join(', '):'None set';
+  } else {
+    document.getElementById('prev-days').textContent=selDates.length?selDates.length+' specific dates':'None selected';
+  }
+  const branches=[...document.querySelectorAll('.branch-item.checked .branch-name')].map(e=>e.textContent);
+  document.getElementById('prev-branch').textContent=branches.length?branches.join(', '):'None assigned';
+  updateChecklist();
+}
+
+function updateChecklist(){
+  const fn=document.getElementById('f-fname').value.trim();
+  const spec=document.getElementById('f-spec').value;
+  const fee=document.getElementById('f-fee').value;
+  const phone=document.getElementById('f-phone').value.trim();
+  const hasSched=schedMode==='weekly'?DAYS.some(d=>dayState[d].on):selDates.length>0;
+  const hasBranch=document.querySelectorAll('.branch-item.checked').length>0;
+  const checks=[
+    {label:'Doctor name entered',done:fn.length>0},
+    {label:'Specialty selected',done:spec.length>0},
+    {label:'Phone number added',done:phone.length>6},
+    {label:'Schedule configured',done:hasSched},
+    {label:'Branch assigned',done:hasBranch},
+    {label:'Consultation fee set',done:fee.length>0},
+  ];
+  document.getElementById('checklist').innerHTML=checks.map(c=>`
+    <div class="check-item${c.done?' done':''}">
+      <div class="check-dot">
+        <svg viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <span>${c.label}</span>
+    </div>`).join('');
+}
+
+buildWeekGrid();
+renderCal();
+renderSelChips();
+refreshMonthlySummary();
+updateChecklist();
+</script>
+</body>
+</html>

@@ -1,0 +1,116 @@
+{
+  "specialties": ["Cardiology", "Dermatology", "Neurology", "Pediatrics", "Orthopedics", "General Medicine", "ENT"],
+  "branches": ["Salt Lake Campus", "Howrah Unit", "Ballygunge Clinic", "North Kolkata Centre"],
+  "doctors": [
+    {
+      "id": "doc-001",
+      "name": "Dr. Sagnik Chatterjee",
+      "email": "sagnik.chatterjee@hospital.in",
+      "phone": "+91 99031 10101",
+      "avatar": null,
+      "specialty": "Cardiology",
+      "branch": "Ballygunge Clinic",
+      "cabin": "Cabin 204",
+      "status": "Active",
+      "experience": 12,
+      "regNumber": "REG-20140587",
+      "consultationFee": 500,
+      "bio": "Senior cardiologist with 12 years of experience in preventive and interventional care.",
+      "patients": { "current": 12, "max": 15 },
+      "schedule": {
+        "days": ["Mon", "Tue", "Wed", "Thu", "Fri"],
+        "startTime": "08:00 AM",
+        "endTime": "04:00 PM",
+        "slotDuration": 30
+      }
+    },
+    {
+      "id": "doc-002",
+      "name": "Dr. Ipsita Ghosh",
+      "email": "ipsita.ghosh@hospital.in",
+      "phone": "+91 98740 20202",
+      "avatar": null,
+      "specialty": "Pediatrics",
+      "branch": "North Kolkata Centre",
+      "cabin": "Cabin 102",
+      "status": "Active",
+      "experience": 8,
+      "regNumber": "REG-20180234",
+      "consultationFee": 400,
+      "bio": "Pediatric specialist focused on child development, vaccination, and preventive care.",
+      "patients": { "current": 9, "max": 12 },
+      "schedule": {
+        "days": ["Mon", "Tue", "Wed", "Thu", "Fri"],
+        "startTime": "09:00 AM",
+        "endTime": "05:00 PM",
+        "slotDuration": 30
+      }
+    },
+    {
+      "id": "doc-003",
+      "name": "Dr. Anupam Mukherjee",
+      "email": "anupam.mukherjee@hospital.in",
+      "phone": "+91 98310 30303",
+      "avatar": null,
+      "specialty": "Cardiology",
+      "branch": "Ballygunge Clinic",
+      "cabin": "Cabin 305",
+      "status": "Active",
+      "experience": 15,
+      "regNumber": "REG-20100891",
+      "consultationFee": 600,
+      "bio": "Chief of Cardiology with extensive research background in heart failure and rhythm disorders.",
+      "patients": { "current": 14, "max": 15 },
+      "schedule": {
+        "days": ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat"],
+        "startTime": "08:00 AM",
+        "endTime": "03:00 PM",
+        "slotDuration": 30
+      }
+    },
+    {
+      "id": "doc-004",
+      "name": "Dr. Riya Banerjee",
+      "email": "riya.banerjee@hospital.in",
+      "phone": "+91 90511 40404",
+      "avatar": null,
+      "specialty": "Pediatrics",
+      "branch": "Howrah Unit",
+      "cabin": "Cabin 201",
+      "status": "Active",
+      "experience": 10,
+      "regNumber": "REG-20150673",
+      "consultationFee": 450,
+      "bio": "Specializes in pediatric emergency medicine and neonatal follow-up care.",
+      "patients": { "current": 8, "max": 20 },
+      "schedule": {
+        "days": ["Mon", "Wed", "Fri"],
+        "startTime": "10:00 AM",
+        "endTime": "06:00 PM",
+        "slotDuration": 20
+      }
+    },
+    {
+      "id": "doc-005",
+      "name": "Dr. Arindam Dey",
+      "email": "arindam.dey@hospital.in",
+      "phone": "+91 98300 50505",
+      "avatar": null,
+      "specialty": "Neurology",
+      "branch": "Salt Lake Campus",
+      "cabin": "Cabin 410",
+      "status": "Active",
+      "experience": 20,
+      "regNumber": "REG-20050412",
+      "consultationFee": 700,
+      "bio": "Neurologist specializing in migraine management and stroke rehabilitation.",
+      "patients": { "current": 5, "max": 10 },
+      "schedule": {
+        "days": ["Mon", "Tue", "Wed", "Thu"],
+        "startTime": "08:00 AM",
+        "endTime": "02:00 PM",
+        "slotDuration": 30
+      }
+    }
+  ]
+}

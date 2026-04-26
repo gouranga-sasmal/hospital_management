@@ -1,0 +1,27 @@
+.billing-page {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.billing-layout {
+  display: grid;
+  grid-template-columns: 1fr 380px;
+  gap: 20px;
+  align-items: start;
+}
+
+.billing-list {
+  min-height: 300px;
+}
+
+.billing-detail {
+  min-height: 300px;
+  border: 2px dashed var(--color-primary-soft);
+}
+
+@media (max-width: 960px) {
+  .billing-layout {
+    grid-template-columns: 1fr;
+  }
+}

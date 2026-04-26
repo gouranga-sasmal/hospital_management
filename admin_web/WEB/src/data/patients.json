@@ -1,0 +1,114 @@
+{
+  "patients": [
+    {
+      "id": "PAT-9921",
+      "name": "Sohini Chatterjee",
+      "gender": "Female",
+      "age": 28,
+      "phone": "+91 98369 44720",
+      "email": "sohini.chatterjee@email.com",
+      "avatar": null
+    },
+    {
+      "id": "PAT-8832",
+      "name": "Subhajit Banerjee",
+      "gender": "Male",
+      "age": 45,
+      "phone": "+91 98310 55234",
+      "email": "subhajit.banerjee@email.com",
+      "avatar": null
+    },
+    {
+      "id": "PAT-7743",
+      "name": "Moumita Ghosh",
+      "gender": "Female",
+      "age": 32,
+      "phone": "+91 98740 11329",
+      "email": "moumita.ghosh@email.com",
+      "avatar": null
+    },
+    {
+      "id": "PAT-6654",
+      "name": "Anirban Dutta",
+      "gender": "Male",
+      "age": 55,
+      "phone": "+91 90072 88451",
+      "email": "anirban.dutta@email.com",
+      "avatar": null
+    },
+    {
+      "id": "PAT-5501",
+      "name": "Sourav Mukherjee",
+      "gender": "Male",
+      "age": 38,
+      "phone": "+91 99031 22017",
+      "email": "sourav.mukherjee@email.com",
+      "avatar": null
+    },
+    {
+      "id": "PAT-4421",
+      "name": "Debarati Sen",
+      "gender": "Female",
+      "age": 42,
+      "phone": "+91 98301 73519",
+      "email": "debarati.sen@email.com",
+      "avatar": null
+    },
+    {
+      "id": "PAT-3312",
+      "name": "Ritwick Pal",
+      "gender": "Male",
+      "age": 29,
+      "phone": "+91 96741 22864",
+      "email": "ritwick.pal@email.com",
+      "avatar": null
+    },
+    {
+      "id": "PAT-2203",
+      "name": "Nandita Roy",
+      "gender": "Female",
+      "age": 35,
+      "phone": "+91 80174 66791",
+      "email": "nandita.roy@email.com",
+      "avatar": null
+    },
+    {
+      "id": "PAT-1194",
+      "name": "Prabir Saha",
+      "gender": "Male",
+      "age": 60,
+      "phone": "+91 94334 01257",
+      "email": "prabir.saha@email.com",
+      "avatar": null
+    },
+    {
+      "id": "PAT-1085",
+      "name": "Kaushik Basu",
+      "gender": "Male",
+      "age": 48,
+      "phone": "+91 98303 99140",
+      "email": "kaushik.basu@email.com",
+      "avatar": null
+    },
+    {
+      "id": "PAT-1086",
+      "name": "Madhumita Basu",
+      "gender": "Female",
+      "age": 44,
+      "phone": "+91 98303 99140",
+      "email": "madhumita.basu@email.com",
+      "relation": "Spouse",
+      "avatar": null
+    },
+    {
+      "id": "PAT-1087",
+      "name": "Ritoban Basu",
+      "gender": "Male",
+      "age": 16,
+      "phone": "+91 98303 99140",
+      "email": "ritoban.basu@email.com",
+      "relation": "Son",
+      "avatar": null
+    }
+  ]
+}

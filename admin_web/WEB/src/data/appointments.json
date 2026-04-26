@@ -1,0 +1,69 @@
+{
+  "appointments": [
+    {
+      "id": "apt-001",
+      "date": "2025-01-15",
+      "time": "09:00 AM",
+      "patientId": "PAT-8832",
+      "patientName": "Subhajit Banerjee",
+      "patientPhone": "+91 98310 55234",
+      "doctorId": "doc-003",
+      "doctorName": "Dr. Anupam Mukherjee",
+      "doctorSpecialty": "Cardiology",
+      "type": "First Visit",
+      "status": "In Progress"
+    },
+    {
+      "id": "apt-002",
+      "date": "2025-01-15",
+      "time": "10:30 AM",
+      "patientId": "PAT-7743",
+      "patientName": "Moumita Ghosh",
+      "patientPhone": "+91 98740 11329",
+      "doctorId": "doc-004",
+      "doctorName": "Dr. Riya Banerjee",
+      "doctorSpecialty": "Pediatrics",
+      "type": "Follow-up",
+      "status": "Scheduled"
+    },
+    {
+      "id": "apt-003",
+      "date": "2025-01-15",
+      "time": "08:00 AM",
+      "patientId": "PAT-6654",
+      "patientName": "Anirban Dutta",
+      "patientPhone": "+91 90072 88451",
+      "doctorId": "doc-003",
+      "doctorName": "Dr. Anupam Mukherjee",
+      "doctorSpecialty": "Cardiology",
+      "type": "First Visit",
+      "status": "Completed"
+    },
+    {
+      "id": "apt-004",
+      "date": "2025-01-16",
+      "time": "09:30 AM",
+      "patientId": "PAT-5501",
+      "patientName": "Sourav Mukherjee",
+      "patientPhone": "+91 99031 22017",
+      "doctorId": "doc-001",
+      "doctorName": "Dr. Sagnik Chatterjee",
+      "doctorSpecialty": "Cardiology",
+      "type": "Follow-up",
+      "status": "Scheduled"
+    },
+    {
+      "id": "apt-005",
+      "date": "2025-01-16",
+      "time": "11:00 AM",
+      "patientId": "PAT-9921",
+      "patientName": "Sohini Chatterjee",
+      "patientPhone": "+91 98369 44720",
+      "doctorId": "doc-002",
+      "doctorName": "Dr. Ipsita Ghosh",
+      "doctorSpecialty": "Pediatrics",
+      "type": "Consultation",
+      "status": "Scheduled"
+    }
+  ]
+}

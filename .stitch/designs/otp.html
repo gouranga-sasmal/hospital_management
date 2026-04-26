@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#0d6e6e",
+                        "background-light": "#f6f8f8",
+                        "background-dark": "#112121",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<title>OTP Verification - CarePlus</title>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display antialiased text-slate-900 dark:text-slate-100">
+<div class="relative flex min-h-screen w-full max-w-[430px] mx-auto flex-col bg-background-light dark:bg-background-dark overflow-x-hidden shadow-2xl">
+<!-- Header -->
+<div class="flex items-center p-4 pt-6 justify-between">
+<button class="text-slate-900 dark:text-slate-100 flex size-10 shrink-0 items-center justify-center rounded-full bg-white dark:bg-slate-800 shadow-sm">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<h2 class="text-slate-900 dark:text-slate-100 text-lg font-bold leading-tight tracking-tight flex-1 text-center pr-10">Verification</h2>
+</div>
+<!-- Progress Indicator -->
+<div class="flex flex-col gap-3 p-6">
+<div class="flex gap-6 justify-between items-center">
+<p class="text-slate-600 dark:text-slate-400 text-sm font-medium leading-normal">Step 1 of 2</p>
+<p class="text-primary text-sm font-bold leading-normal">50%</p>
+</div>
+<div class="rounded-full bg-primary/10 h-2.5 w-full overflow-hidden">
+<div class="h-full rounded-full bg-primary" style="width: 50%;"></div>
+</div>
+</div>
+<!-- Main Card Content -->
+<div class="flex-1 px-4 py-2">
+<div class="bg-white dark:bg-slate-800 rounded-lg p-8 shadow-sm border border-slate-100 dark:border-slate-700 flex flex-col items-center">
+<!-- Icon/Illustration placeholder -->
+<div class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mb-6">
+<span class="material-symbols-outlined text-primary text-3xl">sms</span>
+</div>
+<h3 class="text-slate-900 dark:text-slate-100 text-2xl font-bold leading-tight text-center mb-2">Enter OTP sent to your phone</h3>
+<p class="text-slate-500 dark:text-slate-400 text-sm text-center mb-8">We've sent a 6-digit code to <br/><span class="font-semibold text-slate-700 dark:text-slate-300">+1 (555) ••• ••89</span></p>
+<!-- OTP Input Grid -->
+<div class="flex justify-center w-full mb-8">
+<fieldset class="flex gap-2 sm:gap-3">
+<input class="flex h-12 w-10 sm:h-14 sm:w-12 text-center rounded-lg border-2 border-slate-200 dark:border-slate-700 bg-transparent text-xl font-bold text-primary focus:border-primary focus:ring-0 outline-none transition-all" inputmode="numeric" maxlength="1" pattern="[0-9]*" type="text"/>
+<input class="flex h-12 w-10 sm:h-14 sm:w-12 text-center rounded-lg border-2 border-slate-200 dark:border-slate-700 bg-transparent text-xl font-bold text-primary focus:border-primary focus:ring-0 outline-none transition-all" inputmode="numeric" maxlength="1" pattern="[0-9]*" type="text"/>
+<input class="flex h-12 w-10 sm:h-14 sm:w-12 text-center rounded-lg border-2 border-slate-200 dark:border-slate-700 bg-transparent text-xl font-bold text-primary focus:border-primary focus:ring-0 outline-none transition-all" inputmode="numeric" maxlength="1" pattern="[0-9]*" type="text"/>
+<input class="flex h-12 w-10 sm:h-14 sm:w-12 text-center rounded-lg border-2 border-slate-200 dark:border-slate-700 bg-transparent text-xl font-bold text-primary focus:border-primary focus:ring-0 outline-none transition-all" inputmode="numeric" maxlength="1" pattern="[0-9]*" type="text"/>
+<input class="flex h-12 w-10 sm:h-14 sm:w-12 text-center rounded-lg border-2 border-slate-200 dark:border-slate-700 bg-transparent text-xl font-bold text-primary focus:border-primary focus:ring-0 outline-none transition-all" inputmode="numeric" maxlength="1" pattern="[0-9]*" type="text"/>
+<input class="flex h-12 w-10 sm:h-14 sm:w-12 text-center rounded-lg border-2 border-slate-200 dark:border-slate-700 bg-transparent text-xl font-bold text-primary focus:border-primary focus:ring-0 outline-none transition-all" inputmode="numeric" maxlength="1" pattern="[0-9]*" type="text"/>
+</fieldset>
+</div>
+<!-- Timer -->
+<div class="flex items-center gap-2 text-slate-500 dark:text-slate-400 mb-8">
+<span class="material-symbols-outlined text-lg">schedule</span>
+<p class="text-sm font-medium">Resend OTP in <span class="text-primary font-bold">00:59</span></p>
+</div>
+<!-- Primary Action Button -->
+<button class="w-full bg-primary hover:bg-primary/90 text-white font-bold py-4 rounded-lg shadow-lg shadow-primary/20 transition-all flex items-center justify-center gap-2">
+                    Verify &amp; Proceed
+                    <span class="material-symbols-outlined text-xl">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- Numpad Suggestion / Bottom Space -->
+<div class="p-6 text-center">
+<button class="text-slate-400 dark:text-slate-500 text-sm font-medium hover:text-primary transition-colors">
+                Didn't receive code? <span class="text-primary opacity-50 cursor-not-allowed">Resend now</span>
+</button>
+</div>
+<!-- Footer Visual (Decorative) -->
+<div class="mt-auto px-10 pb-8">
+<div class="h-1.5 w-32 bg-slate-200 dark:bg-slate-800 rounded-full mx-auto"></div>
+</div>
+</div>
+</body></html>

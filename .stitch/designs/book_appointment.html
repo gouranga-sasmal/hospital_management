@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#0d6e6e",
+                        "background-light": "#f6f8f8",
+                        "background-dark": "#112121",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope"]
+                    },
+                    borderRadius: {"DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<title>Confirm Appointment Booking</title>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display antialiased text-slate-900 dark:text-slate-100">
+<div class="relative flex h-screen w-full flex-col overflow-hidden max-w-md mx-auto bg-background-light dark:bg-background-dark">
+<!-- Top App Bar -->
+<div class="flex items-center p-4 pb-2 justify-between shrink-0">
+<div class="text-slate-900 dark:text-slate-100 flex size-12 shrink-0 items-center justify-center cursor-pointer">
+<span class="material-symbols-outlined">arrow_back_ios_new</span>
+</div>
+<h2 class="text-slate-900 dark:text-slate-100 text-lg font-bold leading-tight tracking-[-0.015em] flex-1 text-center pr-12">Confirm Appointment</h2>
+</div>
+<div class="flex-1 overflow-y-auto pb-32">
+<!-- Summary Card -->
+<div class="mx-4 mt-2 p-5 bg-white dark:bg-slate-800 rounded-lg shadow-sm border border-primary/10 flex flex-col gap-4">
+<div class="flex items-center gap-4">
+<div class="size-16 rounded-full bg-primary flex items-center justify-center text-white shrink-0">
+<span class="text-xs font-bold">Patient<br/>#14</span>
+</div>
+<div>
+<h4 class="text-lg font-bold text-slate-900 dark:text-slate-100">Dr. Sarah Jenkins</h4>
+<p class="text-sm text-slate-500 dark:text-slate-400">Cardiologist • Specialist</p>
+</div>
+</div>
+<div class="h-px bg-slate-100 dark:bg-slate-700 w-full"></div>
+<div class="space-y-3">
+<div class="flex items-start gap-3">
+<span class="material-symbols-outlined text-primary text-xl">event_available</span>
+<div>
+<p class="text-sm font-semibold">Oct 14, 2023 • 10:30 AM</p>
+<p class="text-xs text-slate-500">Scheduled Time</p>
+</div>
+</div>
+<div class="flex items-start gap-3">
+<span class="material-symbols-outlined text-primary text-xl">location_on</span>
+<div>
+<p class="text-sm font-semibold">CarePlus Central Hospital</p>
+<p class="text-xs text-slate-500">123 Health Ave, Medical District</p>
+</div>
+</div>
+</div>
+<button class="flex items-center justify-center gap-2 py-3 px-4 rounded-lg border border-primary/20 text-primary font-semibold text-sm hover:bg-primary/5 transition-colors">
+<span class="material-symbols-outlined text-lg">calendar_add_on</span>
+                    Add to Google Calendar
+                </button>
+</div>
+<!-- Date Selection -->
+<h3 class="text-slate-900 dark:text-slate-100 text-lg font-bold leading-tight tracking-[-0.015em] px-4 pb-2 pt-6">Select Date</h3>
+<div class="flex gap-3 px-4 py-2 overflow-x-auto no-scrollbar">
+<div class="flex flex-col min-w-[64px] h-20 shrink-0 items-center justify-center gap-1 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+<p class="text-slate-500 text-xs font-medium">Oct</p>
+<p class="text-slate-900 dark:text-slate-100 text-lg font-bold">12</p>
+</div>
+<div class="flex flex-col min-w-[64px] h-20 shrink-0 items-center justify-center gap-1 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+<p class="text-slate-500 text-xs font-medium">Oct</p>
+<p class="text-slate-900 dark:text-slate-100 text-lg font-bold">13</p>
+</div>
+<div class="flex flex-col min-w-[64px] h-20 shrink-0 items-center justify-center gap-1 rounded-xl bg-primary text-white">
+<p class="text-white/80 text-xs font-medium">Oct</p>
+<p class="text-white text-lg font-bold">14</p>
+</div>
+<div class="flex flex-col min-w-[64px] h-20 shrink-0 items-center justify-center gap-1 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+<p class="text-slate-500 text-xs font-medium">Oct</p>
+<p class="text-slate-900 dark:text-slate-100 text-lg font-bold">15</p>
+</div>
+<div class="flex flex-col min-w-[64px] h-20 shrink-0 items-center justify-center gap-1 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+<p class="text-slate-500 text-xs font-medium">Oct</p>
+<p class="text-slate-900 dark:text-slate-100 text-lg font-bold">16</p>
+</div>
+</div>
+<!-- Time Slots Section -->
+<div class="mt-4 px-4">
+<!-- Morning -->
+<h3 class="text-slate-900 dark:text-slate-100 text-md font-bold leading-tight pt-4 pb-3 flex items-center gap-2">
+<span class="material-symbols-outlined text-amber-500">wb_twilight</span>
+                    Morning
+                </h3>
+<div class="grid grid-cols-3 gap-3">
+<div class="flex h-10 items-center justify-center rounded-lg border border-slate-200 bg-slate-100 opacity-50 cursor-not-allowed">
+<p class="text-slate-500 text-sm font-medium">08:00 AM</p>
+</div>
+<div class="flex h-10 items-center justify-center rounded-lg border border-slate-200 bg-slate-100 opacity-50 cursor-not-allowed">
+<p class="text-slate-500 text-sm font-medium">08:30 AM</p>
+</div>
+<div class="flex h-10 items-center justify-center rounded-lg border border-primary text-primary bg-primary/5 cursor-pointer">
+<p class="text-sm font-semibold">09:00 AM</p>
+</div>
+<div class="flex h-10 items-center justify-center rounded-lg border border-primary text-primary bg-primary/5 cursor-pointer">
+<p class="text-sm font-semibold">09:30 AM</p>
+</div>
+<div class="flex h-10 items-center justify-center rounded-lg border border-primary bg-primary text-white cursor-pointer">
+<p class="text-sm font-semibold">10:30 AM</p>
+</div>
+</div>
+<!-- Afternoon -->
+<h3 class="text-slate-900 dark:text-slate-100 text-md font-bold leading-tight pt-6 pb-3 flex items-center gap-2">
+<span class="material-symbols-outlined text-orange-500">light_mode</span>
+                    Afternoon
+                </h3>
+<div class="grid grid-cols-3 gap-3">
+<div class="flex h-10 items-center justify-center rounded-lg border border-primary text-primary bg-primary/5 cursor-pointer">
+<p class="text-sm font-semibold">01:00 PM</p>
+</div>
+<div class="flex h-10 items-center justify-center rounded-lg border border-primary text-primary bg-primary/5 cursor-pointer">
+<p class="text-sm font-semibold">01:30 PM</p>
+</div>
+<div class="flex h-10 items-center justify-center rounded-lg border border-slate-200 bg-slate-100 opacity-50 cursor-not-allowed">
+<p class="text-slate-500 text-sm font-medium">02:00 PM</p>
+</div>
+</div>
+<!-- Evening -->
+<h3 class="text-slate-900 dark:text-slate-100 text-md font-bold leading-tight pt-6 pb-3 flex items-center gap-2">
+<span class="material-symbols-outlined text-blue-500">dark_mode</span>
+                    Evening
+                </h3>
+<div class="grid grid-cols-3 gap-3 pb-8">
+<div class="flex h-10 items-center justify-center rounded-lg border border-primary text-primary bg-primary/5 cursor-pointer">
+<p class="text-sm font-semibold">05:00 PM</p>
+</div>
+<div class="flex h-10 items-center justify-center rounded-lg border border-primary text-primary bg-primary/5 cursor-pointer">
+<p class="text-sm font-semibold">05:30 PM</p>
+</div>
+<div class="flex h-10 items-center justify-center rounded-lg border border-primary text-primary bg-primary/5 cursor-pointer">
+<p class="text-sm font-semibold">06:00 PM</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Bottom Action Button -->
+<div class="absolute bottom-0 left-0 right-0 p-4 bg-white/80 dark:bg-background-dark/80 backdrop-blur-md border-t border-slate-200 dark:border-slate-800">
+<button class="w-full h-14 bg-primary text-white rounded-xl font-bold text-lg shadow-lg active:scale-95 transition-transform">
+                Confirm Booking
+            </button>
+</div>
+</div>
+<style>
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</body></html>

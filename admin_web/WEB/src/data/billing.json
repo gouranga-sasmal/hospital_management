@@ -1,0 +1,69 @@
+{
+  "invoices": [
+    {
+      "id": "INV-1024",
+      "patientId": "PAT-5501",
+      "patientName": "Sourav Mukherjee",
+      "amount": 1200,
+      "status": "Overdue",
+      "issuedDate": "2023-10-20",
+      "items": [
+        { "description": "Consultation", "detail": "Dr. Sagnik Chatterjee (Cardiology)", "amount": 800 },
+        { "description": "Blood Test", "detail": "Pathology Dept", "amount": 400 }
+      ],
+      "paymentMethod": null
+    },
+    {
+      "id": "INV-1025",
+      "patientId": "PAT-9921",
+      "patientName": "Sohini Chatterjee",
+      "amount": 850,
+      "status": "Pending",
+      "issuedDate": "2023-10-24",
+      "items": [
+        { "description": "Consultation", "detail": "Dr. Ipsita Ghosh (General)", "amount": 500 },
+        { "description": "ECG Test", "detail": "Cardiology Dept", "amount": 350 }
+      ],
+      "paymentMethod": null
+    },
+    {
+      "id": "INV-1026",
+      "patientId": "PAT-4421",
+      "patientName": "Debarati Sen",
+      "amount": 450,
+      "status": "Pending",
+      "issuedDate": "2023-10-24",
+      "items": [
+        { "description": "Consultation", "detail": "Dr. Arindam Dey (Neurology)", "amount": 450 }
+      ],
+      "paymentMethod": null
+    },
+    {
+      "id": "INV-1027",
+      "patientId": "PAT-3312",
+      "patientName": "Ritwick Pal",
+      "amount": 2100,
+      "status": "Overdue",
+      "issuedDate": "2023-10-18",
+      "items": [
+        { "description": "Consultation", "detail": "Dr. Riya Banerjee (Pediatrics)", "amount": 400 },
+        { "description": "X-Ray", "detail": "Radiology Dept", "amount": 1200 },
+        { "description": "Medication", "detail": "Pharmacy", "amount": 500 }
+      ],
+      "paymentMethod": null
+    },
+    {
+      "id": "INV-1028",
+      "patientId": "PAT-2203",
+      "patientName": "Nandita Roy",
+      "amount": 1550,
+      "status": "Pending",
+      "issuedDate": "2023-10-25",
+      "items": [
+        { "description": "Consultation", "detail": "Dr. Riya Banerjee (Pediatrics)", "amount": 450 },
+        { "description": "Ultrasound", "detail": "Radiology Dept", "amount": 1100 }
+      ],
+      "paymentMethod": null
+    }
+  ]
+}

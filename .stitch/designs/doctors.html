@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CarePlus Doctor List Screen</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#1be4e4",
+                        "background-light": "#f6f8f8",
+                        "background-dark": "#112121",
+                        "soft-teal": "#4e9797",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope"]
+                    },
+                    borderRadius: {"DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Manrope', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 antialiased">
+<div class="relative flex min-h-screen w-full max-w-[430px] mx-auto flex-col bg-background-light dark:bg-background-dark overflow-x-hidden shadow-2xl">
+<!-- Header -->
+<header class="sticky top-0 z-10 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md px-4 pt-6 pb-2">
+<div class="flex items-center justify-between mb-4">
+<button class="flex items-center justify-center size-10 rounded-full bg-slate-200/50 dark:bg-slate-800/50">
+<span class="material-symbols-outlined text-slate-900 dark:text-slate-100">arrow_back_ios_new</span>
+</button>
+<h1 class="text-xl font-bold tracking-tight">Doctors</h1>
+<button class="flex items-center justify-center size-10">
+<span class="material-symbols-outlined text-slate-900 dark:text-slate-100">search</span>
+</button>
+</div>
+<!-- Horizontal Branch Filters -->
+<div class="flex gap-2 overflow-x-auto hide-scrollbar pb-2">
+<div class="flex h-9 shrink-0 items-center justify-center rounded-lg bg-primary px-4 shadow-sm">
+<p class="text-slate-900 text-sm font-semibold">All Branches</p>
+</div>
+<div class="flex h-9 shrink-0 items-center justify-center rounded-lg bg-slate-200 dark:bg-slate-800 px-4">
+<p class="text-slate-600 dark:text-slate-400 text-sm font-medium">Main Branch</p>
+</div>
+<div class="flex h-9 shrink-0 items-center justify-center rounded-lg bg-slate-200 dark:bg-slate-800 px-4">
+<p class="text-slate-600 dark:text-slate-400 text-sm font-medium">City Clinic</p>
+</div>
+<div class="flex h-9 shrink-0 items-center justify-center rounded-lg bg-slate-200 dark:bg-slate-800 px-4">
+<p class="text-slate-600 dark:text-slate-400 text-sm font-medium">West Side</p>
+</div>
+</div>
+</header>
+<!-- Doctor List Content -->
+<main class="flex-1 p-4 space-y-4">
+<!-- Doctor Card 1 -->
+<div class="flex gap-4 rounded-xl bg-white dark:bg-slate-900/50 p-4 shadow-sm border border-slate-100 dark:border-slate-800">
+<div class="flex-shrink-0">
+<div class="size-20 rounded-full overflow-hidden border-2 border-primary/20 bg-cover bg-center" data-alt="Professional female doctor in medical uniform smiling" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuB9KVG3C4xYLDrIOyXtjtUj6YiUVJgcKty-ZSnwORUnaiRNPNLkTs7k7xEE3-tYfp9jrJlrsIPl_bBYmrbqTAM7DMvuPrpihO6cEqpJ7yTaJcPb8TJ0HKGc67hJGX6gH_SZ6l3b2ig7sW_7LGgosy92LF3cuWZg2wHbeP3H_157x8Y6vPVtIZWsu-SarumBRCa42kmHC5rPrVOtpCipp-qQ0xvIR92Rsp_cfr87G6Z9CrQY4y3u4PTlGJK6T-hm7bE6HMTc47LQ8uI')"></div>
+</div>
+<div class="flex flex-col flex-1 gap-1">
+<div class="flex justify-between items-start">
+<span class="px-2 py-0.5 rounded bg-green-100 dark:bg-green-900/30 text-green-600 dark:text-green-400 text-[10px] font-bold uppercase tracking-wider">Available Today</span>
+<div class="flex items-center gap-1 text-amber-500">
+<span class="material-symbols-outlined !text-sm">star</span>
+<span class="text-xs font-bold text-slate-700 dark:text-slate-300">4.9</span>
+</div>
+</div>
+<h3 class="text-base font-bold leading-tight mt-1">Dr. Sarah Jenkins</h3>
+<div class="flex flex-wrap gap-2 items-center mt-1">
+<span class="text-xs font-semibold text-soft-teal bg-soft-teal/10 px-2 py-0.5 rounded">Cardiologist</span>
+<span class="text-xs text-slate-500 dark:text-slate-400">• 12 years exp</span>
+</div>
+<div class="flex items-center gap-1 mt-2 text-slate-400 dark:text-slate-500">
+<span class="material-symbols-outlined !text-sm">location_on</span>
+<p class="text-[11px] font-medium">Main Branch</p>
+</div>
+</div>
+</div>
+<!-- Doctor Card 2 -->
+<div class="flex gap-4 rounded-xl bg-white dark:bg-slate-900/50 p-4 shadow-sm border border-slate-100 dark:border-slate-800">
+<div class="flex-shrink-0">
+<div class="size-20 rounded-full overflow-hidden border-2 border-primary/20 bg-cover bg-center" data-alt="Male doctor with stethoscope and glasses" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBAriYOzrpPHNOeaxKt9o3Ziz9LiHFqYTR6F5vgB8zR4HYEmtpW3e59YGaxo64Bo2E5aWfUme3Px-buEP3hvJ-R-6ZVxLw8k8xmAYBbwTQNNvwIm68pYnZT_0Ddvo3YMIH2xU_55AAfsChdWDn_Iw8L-n3gni5eU7Tu40CeAZ2q8Q1PwK8xo0-uqKXksS02vfuTZ6esj7MBI56FgqK4k_I1-adxF4N-ZDLNMQMtbeOL2bgcWcVHZq3nCseDVmE1jyGQf0nrgBiRzTA')"></div>
+</div>
+<div class="flex flex-col flex-1 gap-1">
+<div class="flex justify-between items-start">
+<span class="px-2 py-0.5 rounded bg-red-100 dark:bg-red-900/30 text-red-600 dark:text-red-400 text-[10px] font-bold uppercase tracking-wider">Booking disabled</span>
+<div class="flex items-center gap-1 text-amber-500">
+<span class="material-symbols-outlined !text-sm">star</span>
+<span class="text-xs font-bold text-slate-700 dark:text-slate-300">4.7</span>
+</div>
+</div>
+<h3 class="text-base font-bold leading-tight mt-1">Dr. Michael Chen</h3>
+<div class="flex flex-wrap gap-2 items-center mt-1">
+<span class="text-xs font-semibold text-soft-teal bg-soft-teal/10 px-2 py-0.5 rounded">Dermatologist</span>
+<span class="text-xs text-slate-500 dark:text-slate-400">• 8 years exp</span>
+</div>
+<div class="flex items-center gap-1 mt-2 text-slate-400 dark:text-slate-500">
+<span class="material-symbols-outlined !text-sm">location_on</span>
+<p class="text-[11px] font-medium">City Clinic</p>
+</div>
+</div>
+</div>
+<!-- Doctor Card 3 -->
+<div class="flex gap-4 rounded-xl bg-white dark:bg-slate-900/50 p-4 shadow-sm border border-slate-100 dark:border-slate-800">
+<div class="flex-shrink-0">
+<div class="size-20 rounded-full overflow-hidden border-2 border-primary/20 bg-cover bg-center" data-alt="Friendly female doctor wearing glasses" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDzfIPbqVH7GtxKFm2RRlHudtkG3gukpO_njDBJ8pcxFVUV6-Y5kReIIedpZVq0e-zSyMyrP7XynvNi2CfBiBUgS9y5yX9Wz9HlAj1alHgiHC476HIAHMDJCO0uCbjkZLU5R4hSMAXMcZ9d8QUm1wl79kd1qC-mo44M_yCxyOKJp8eRQzn68idIt7jQM6o63AU-oTAEZxACUSxgSjE2zgALLBAo2UmcEF4VhyrVCbw3pHMGPapFZYLnxWzlfLfW81J8m17AYelWVR4')"></div>
+</div>
+<div class="flex flex-col flex-1 gap-1">
+<div class="flex justify-between items-start">
+<span class="px-2 py-0.5 rounded bg-green-100 dark:bg-green-900/30 text-green-600 dark:text-green-400 text-[10px] font-bold uppercase tracking-wider">Available Today</span>
+<div class="flex items-center gap-1 text-amber-500">
+<span class="material-symbols-outlined !text-sm">star</span>
+<span class="text-xs font-bold text-slate-700 dark:text-slate-300">4.8</span>
+</div>
+</div>
+<h3 class="text-base font-bold leading-tight mt-1">Dr. Elena Rodriguez</h3>
+<div class="flex flex-wrap gap-2 items-center mt-1">
+<span class="text-xs font-semibold text-soft-teal bg-soft-teal/10 px-2 py-0.5 rounded">Pediatrician</span>
+<span class="text-xs text-slate-500 dark:text-slate-400">• 10 years exp</span>
+</div>
+<div class="flex items-center gap-1 mt-2 text-slate-400 dark:text-slate-500">
+<span class="material-symbols-outlined !text-sm">location_on</span>
+<p class="text-[11px] font-medium">West Side</p>
+</div>
+</div>
+</div>
+<!-- Doctor Card 4 -->
+<div class="flex gap-4 rounded-xl bg-white dark:bg-slate-900/50 p-4 shadow-sm border border-slate-100 dark:border-slate-800">
+<div class="flex-shrink-0">
+<div class="size-20 rounded-full overflow-hidden border-2 border-primary/20 bg-cover bg-center" data-alt="Male doctor looking professional in a lab coat" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDfcQOnsVrgvIm1vOzcewEL3lUyAMcR5dcXAcgnDFbkTti7I3j2rIA8Gv9D6_iY09cFb_z-blg014llgCMqWczg-vfT_gcwWfgvXXaTTbgs8zztzTYyL6UMky1k5EpXl33cfrtMcApCZwDiW0V0WhQxoq_3v0boMYmitfcNYdULeh9GYLg7374UoG60eB_6F3TjTGMmMxIiaya2qGz-1fow5PzjY2AkqT7DOliKhaeYR7ioAI28MvcGNx3lpALOIKU0OsY5ZFX_eOo')"></div>
+</div>
+<div class="flex flex-col flex-1 gap-1">
+<div class="flex justify-between items-start">
+<span class="px-2 py-0.5 rounded bg-green-100 dark:bg-green-900/30 text-green-600 dark:text-green-400 text-[10px] font-bold uppercase tracking-wider">Available Today</span>
+<div class="flex items-center gap-1 text-amber-500">
+<span class="material-symbols-outlined !text-sm">star</span>
+<span class="text-xs font-bold text-slate-700 dark:text-slate-300">5.0</span>
+</div>
+</div>
+<h3 class="text-base font-bold leading-tight mt-1">Dr. James Wilson</h3>
+<div class="flex flex-wrap gap-2 items-center mt-1">
+<span class="text-xs font-semibold text-soft-teal bg-soft-teal/10 px-2 py-0.5 rounded">Neurologist</span>
+<span class="text-xs text-slate-500 dark:text-slate-400">• 15 years exp</span>
+</div>
+<div class="flex items-center gap-1 mt-2 text-slate-400 dark:text-slate-500">
+<span class="material-symbols-outlined !text-sm">location_on</span>
+<p class="text-[11px] font-medium">Main Branch</p>
+</div>
+</div>
+</div>
+</main>
+<!-- Bottom Navigation Bar -->
+<nav class="sticky bottom-0 border-t border-slate-100 dark:border-slate-800 bg-background-light/95 dark:bg-background-dark/95 backdrop-blur-sm px-4 pb-6 pt-2">
+<div class="flex justify-between items-center">
+<a class="flex flex-1 flex-col items-center gap-1 text-slate-400 dark:text-slate-500" href="#">
+<span class="material-symbols-outlined">home</span>
+<p class="text-[10px] font-bold">Home</p>
+</a>
+<a class="flex flex-1 flex-col items-center gap-1 text-primary" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">group</span>
+<p class="text-[10px] font-bold">Doctors</p>
+</a>
+<a class="flex flex-1 flex-col items-center gap-1 text-slate-400 dark:text-slate-500" href="#">
+<span class="material-symbols-outlined">calendar_today</span>
+<p class="text-[10px] font-bold">Bookings</p>
+</a>
+<a class="flex flex-1 flex-col items-center gap-1 text-slate-400 dark:text-slate-500" href="#">
+<span class="material-symbols-outlined">person</span>
+<p class="text-[10px] font-bold">Profile</p>
+</a>
+</div>
+</nav>
+</div>
+</body></html>

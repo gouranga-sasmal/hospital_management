@@ -1,0 +1,69 @@
+{
+  "queue": [
+    {
+      "id": "T-402",
+      "patientName": "Prabir Saha",
+      "reason": "General Checkup",
+      "doctorName": "Dr. Ipsita Ghosh",
+      "stage": "waiting",
+      "waitTime": "12m",
+      "appointmentTime": null
+    },
+    {
+      "id": "T-398",
+      "patientName": "Nabarun Chanda",
+      "reason": "Acute Migraine",
+      "doctorName": "Dr. Arindam Dey",
+      "stage": "waiting",
+      "waitTime": "42m",
+      "appointmentTime": null
+    },
+    {
+      "id": "T-405",
+      "patientName": "Kaushik Basu",
+      "reason": "Follow-up Appointment",
+      "doctorName": "Dr. Sagnik Chatterjee",
+      "stage": "waiting",
+      "waitTime": "05m",
+      "appointmentTime": null
+    },
+    {
+      "id": "T-395",
+      "patientName": "Sayan Mitra",
+      "reason": "Post-Op Review (Room 102)",
+      "doctorName": "Dr. Anupam Mukherjee",
+      "stage": "with-doctor",
+      "waitTime": null,
+      "appointmentTime": "14:22"
+    },
+    {
+      "id": "T-390",
+      "patientName": "Madhurima Das",
+      "reason": "Vaccination (Room 105)",
+      "doctorName": "Dr. Riya Banerjee",
+      "stage": "with-doctor",
+      "waitTime": null,
+      "appointmentTime": "08:45"
+    },
+    {
+      "id": "T-384",
+      "patientName": "Sushmita Kar",
+      "reason": "Medication Collection",
+      "doctorName": null,
+      "stage": "billing",
+      "waitTime": null,
+      "appointmentTime": null,
+      "billingNote": "Ready for Billing"
+    },
+    {
+      "id": "T-388",
+      "patientName": "Bikramjit Nandi",
+      "reason": "Lab Results Payment",
+      "doctorName": null,
+      "stage": "billing",
+      "waitTime": null,
+      "appointmentTime": null,
+      "billingNote": "Invoice Pending"
+    }
+  ]
+}

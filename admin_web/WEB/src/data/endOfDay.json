@@ -1,0 +1,18 @@
+{
+  "summary": {
+    "totalAppointments": 145,
+    "appointmentsTrend": "+5% from yesterday",
+    "cashCollected": 45200,
+    "cardUpiCollected": 112500,
+    "pendingBillings": 2
+  },
+  "pendingItems": {
+    "count": 2,
+    "message": "There are 2 pending bills that must be finalized or cancelled before the daily register can be officially closed."
+  },
+  "register": {
+    "closingClerk": "Arpita Dutta (ID: 4492)",
+    "systemTime": "15 Jan 2025, 08:42 PM",
+    "registerId": "REG-SL-001"
+  }
+}

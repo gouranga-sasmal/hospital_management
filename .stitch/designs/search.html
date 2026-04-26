@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Search by Illness - CarePlus</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#0d6e6e",
+                        "background-light": "#f6f8f8",
+                        "background-dark": "#112121",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "1rem",
+                        "xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            font-family: 'Manrope', sans-serif;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 antialiased">
+<div class="relative flex min-h-screen w-full max-w-[430px] mx-auto flex-col bg-background-light dark:bg-background-dark overflow-x-hidden shadow-2xl">
+<!-- Header -->
+<header class="flex items-center bg-background-light dark:bg-background-dark p-4 pt-6 sticky top-0 z-10 border-b border-primary/10">
+<button class="text-primary flex size-10 shrink-0 items-center justify-center rounded-full hover:bg-primary/10 transition-colors">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<h1 class="text-slate-900 dark:text-slate-100 text-xl font-bold leading-tight tracking-tight flex-1 ml-2">Search by Illness</h1>
+<button class="text-primary flex size-10 shrink-0 items-center justify-center rounded-full hover:bg-primary/10 transition-colors">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</header>
+<!-- Search Bar Section -->
+<div class="px-4 py-6">
+<label class="flex flex-col w-full">
+<div class="flex w-full items-stretch rounded-xl h-14 bg-white dark:bg-slate-800 shadow-sm border border-primary/10 ring-1 ring-primary/5">
+<div class="text-primary flex items-center justify-center pl-4">
+<span class="material-symbols-outlined">search</span>
+</div>
+<input class="form-input flex w-full border-none bg-transparent focus:ring-0 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 text-base font-medium px-4" placeholder="Search illness (e.g., Fever)..." type="text"/>
+</div>
+</label>
+</div>
+<!-- Section Title -->
+<div class="px-4 pb-4">
+<h2 class="text-slate-900 dark:text-slate-100 text-lg font-bold leading-tight">Illness Categories</h2>
+<p class="text-slate-500 dark:text-slate-400 text-sm">Find specialists based on symptoms</p>
+</div>
+<!-- Illness Grid -->
+<div class="grid grid-cols-2 gap-4 p-4 mb-24">
+<!-- Category Card: General -->
+<div class="bg-teal-50 dark:bg-teal-900/20 p-4 rounded-xl flex flex-col gap-3 border border-teal-100 dark:border-teal-800/30">
+<div class="bg-teal-100 dark:bg-teal-800 size-12 rounded-lg flex items-center justify-center text-teal-600 dark:text-teal-300">
+<span class="material-symbols-outlined">medical_services</span>
+</div>
+<div>
+<h3 class="text-slate-900 dark:text-slate-100 font-bold text-base">General</h3>
+<div class="mt-2 inline-flex items-center px-2 py-0.5 rounded-full bg-primary text-white text-[10px] font-bold uppercase tracking-wider">
+                        12 Doctors
+                    </div>
+</div>
+</div>
+<!-- Category Card: Cardiology -->
+<div class="bg-rose-50 dark:bg-rose-900/20 p-4 rounded-xl flex flex-col gap-3 border border-rose-100 dark:border-rose-800/30">
+<div class="bg-rose-100 dark:bg-rose-800 size-12 rounded-lg flex items-center justify-center text-rose-600 dark:text-rose-300">
+<span class="material-symbols-outlined">favorite</span>
+</div>
+<div>
+<h3 class="text-slate-900 dark:text-slate-100 font-bold text-base">Cardiology</h3>
+<div class="mt-2 inline-flex items-center px-2 py-0.5 rounded-full bg-primary text-white text-[10px] font-bold uppercase tracking-wider">
+                        8 Doctors
+                    </div>
+</div>
+</div>
+<!-- Category Card: Orthopedics -->
+<div class="bg-amber-50 dark:bg-amber-900/20 p-4 rounded-xl flex flex-col gap-3 border border-amber-100 dark:border-amber-800/30">
+<div class="bg-amber-100 dark:bg-amber-800 size-12 rounded-lg flex items-center justify-center text-amber-600 dark:text-amber-300">
+<span class="material-symbols-outlined">orthopedics</span>
+</div>
+<div>
+<h3 class="text-slate-900 dark:text-slate-100 font-bold text-base">Orthopedics</h3>
+<div class="mt-2 inline-flex items-center px-2 py-0.5 rounded-full bg-primary text-white text-[10px] font-bold uppercase tracking-wider">
+                        15 Doctors
+                    </div>
+</div>
+</div>
+<!-- Category Card: Skin -->
+<div class="bg-indigo-50 dark:bg-indigo-900/20 p-4 rounded-xl flex flex-col gap-3 border border-indigo-100 dark:border-indigo-800/30">
+<div class="bg-indigo-100 dark:bg-indigo-800 size-12 rounded-lg flex items-center justify-center text-indigo-600 dark:text-indigo-300">
+<span class="material-symbols-outlined">vaccines</span>
+</div>
+<div>
+<h3 class="text-slate-900 dark:text-slate-100 font-bold text-base">Skin</h3>
+<div class="mt-2 inline-flex items-center px-2 py-0.5 rounded-full bg-primary text-white text-[10px] font-bold uppercase tracking-wider">
+                        6 Doctors
+                    </div>
+</div>
+</div>
+<!-- Category Card: Eyes -->
+<div class="bg-sky-50 dark:bg-sky-900/20 p-4 rounded-xl flex flex-col gap-3 border border-sky-100 dark:border-sky-800/30">
+<div class="bg-sky-100 dark:bg-sky-800 size-12 rounded-lg flex items-center justify-center text-sky-600 dark:text-sky-300">
+<span class="material-symbols-outlined">visibility</span>
+</div>
+<div>
+<h3 class="text-slate-900 dark:text-slate-100 font-bold text-base">Eyes</h3>
+<div class="mt-2 inline-flex items-center px-2 py-0.5 rounded-full bg-primary text-white text-[10px] font-bold uppercase tracking-wider">
+                        5 Doctors
+                    </div>
+</div>
+</div>
+<!-- Category Card: Dental -->
+<div class="bg-emerald-50 dark:bg-emerald-900/20 p-4 rounded-xl flex flex-col gap-3 border border-emerald-100 dark:border-emerald-800/30">
+<div class="bg-emerald-100 dark:bg-emerald-800 size-12 rounded-lg flex items-center justify-center text-emerald-600 dark:text-emerald-300">
+<span class="material-symbols-outlined">dentistry</span>
+</div>
+<div>
+<h3 class="text-slate-900 dark:text-slate-100 font-bold text-base">Dental</h3>
+<div class="mt-2 inline-flex items-center px-2 py-0.5 rounded-full bg-primary text-white text-[10px] font-bold uppercase tracking-wider">
+                        10 Doctors
+                    </div>
+</div>
+</div>
+</div>
+<!-- Bottom Navigation Bar -->
+<nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[430px] bg-white dark:bg-slate-900 border-t border-primary/10 px-4 py-2 flex items-center justify-around z-20">
+<a class="flex flex-col items-center gap-1 text-primary" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="text-[10px] font-bold">Home</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-slate-400 dark:text-slate-500" href="#">
+<span class="material-symbols-outlined">search</span>
+<span class="text-[10px] font-bold">Search</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-slate-400 dark:text-slate-500" href="#">
+<span class="material-symbols-outlined">calendar_month</span>
+<span class="text-[10px] font-bold">Schedule</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-slate-400 dark:text-slate-500" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="text-[10px] font-bold">Profile</span>
+</a>
+</nav>
+</div>
+</body></html>
