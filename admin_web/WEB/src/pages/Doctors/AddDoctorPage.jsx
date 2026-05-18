@@ -7,17 +7,17 @@ import './AddDoctorPage.css';
 const DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
 const DAY_S = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
 const DAY_FULL = { Mon: 'Monday', Tue: 'Tuesday', Wed: 'Wednesday', Thu: 'Thursday', Fri: 'Friday', Sat: 'Saturday', Sun: 'Sunday' };
-const MONTHS_ARR = ['January','February','March','April','May','June','July','August','September','October','November','December'];
-const MONTHS_S = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const MONTHS_ARR = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const MONTHS_S = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
 const initialDayState = {
-  Monday:    { on: true,  start: '09:00', end: '17:00' },
-  Tuesday:   { on: false, start: '09:00', end: '17:00' },
-  Wednesday: { on: true,  start: '09:00', end: '17:00' },
-  Thursday:  { on: false, start: '09:00', end: '17:00' },
-  Friday:    { on: true,  start: '09:00', end: '17:00' },
-  Saturday:  { on: true,  start: '09:00', end: '13:00' },
-  Sunday:    { on: false, start: '09:00', end: '17:00' },
+  Monday: { on: true, start: '09:00', end: '17:00' },
+  Tuesday: { on: false, start: '09:00', end: '17:00' },
+  Wednesday: { on: true, start: '09:00', end: '17:00' },
+  Thursday: { on: false, start: '09:00', end: '17:00' },
+  Friday: { on: true, start: '09:00', end: '17:00' },
+  Saturday: { on: true, start: '09:00', end: '13:00' },
+  Sunday: { on: false, start: '09:00', end: '17:00' },
 };
 
 // ── Tag Input Component ──────────────────────────────────────────
@@ -89,7 +89,7 @@ function MiniCalendar({ selectedDates, onToggle }) {
         <button type="button" className="adp-cal-nav-btn" onClick={() => changeMonth(1)}>›</button>
       </div>
       <div className="adp-cal-grid">
-        {['S','M','T','W','T','F','S'].map((d, i) => <div key={i} className="adp-cal-dhdr">{d}</div>)}
+        {['S', 'M', 'T', 'W', 'T', 'F', 'S'].map((d, i) => <div key={i} className="adp-cal-dhdr">{d}</div>)}
         {cells}
       </div>
     </div>
@@ -126,6 +126,7 @@ export default function AddDoctorPage() {
   const [selectedDates, setSelectedDates] = useState([]);
   const [monthlyStart, setMonthlyStart] = useState('09:00');
   const [monthlyEnd, setMonthlyEnd] = useState('17:00');
+  const [selectedDayTimes, setSelectedDayTimes] = useState([])
 
   // Branch & Fee
   const branchNames = ['Apollo Haldia', 'Apollo Kolkata', 'Apollo Durgapur'];
@@ -204,7 +205,7 @@ export default function AddDoctorPage() {
         }
       }
     }).catch(console.error);
-  // eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [id]);
 
   const toggleDay = (day) => {
@@ -280,6 +281,32 @@ export default function AddDoctorPage() {
     }
     navigate('/doctors');
   };
+
+  useEffect(() => {
+    if (selectedDates.length > 0) {
+      const newSelectedDates = selectedDates.map(date => {
+        const existing = selectedDayTimes.find(d => d.date === date);
+        if (existing) {
+          return existing;
+        }
+        return { date, start: '09:00', end: '17:00' };
+      });
+      setSelectedDayTimes(newSelectedDates);
+    }
+  }, [selectedDates])
+
+  const updateTime = (date, startTime, endTime) => {
+    setSelectedDayTimes(prev =>
+      prev.map(item =>
+        item.date === date
+          ? { ...item, start: startTime || item.start, end: endTime || item.end }
+          : item
+      )
+    );
+  };
+
+
+  console.log("selectedDayTimes", selectedDayTimes);
 
   return (
     <div className="adp-page">
@@ -374,7 +401,7 @@ export default function AddDoctorPage() {
                 <label>Specialty</label>
                 <select value={specialty} onChange={e => setSpecialty(e.target.value)}>
                   <option value="">Select specialty</option>
-                  {(specialties || ['Cardiology','Orthopedics','Dermatology','Pediatrics','General Medicine','Neurology','Gynecology','Psychiatry','ENT','Ophthalmology','Dental','Oncology','Endocrinology']).map(s => (
+                  {(specialties || ['Cardiology', 'Orthopedics', 'Dermatology', 'Pediatrics', 'General Medicine', 'Neurology', 'Gynecology', 'Psychiatry', 'ENT', 'Ophthalmology', 'Dental', 'Oncology', 'Endocrinology']).map(s => (
                     <option key={s} value={s}>{s}</option>
                   ))}
                 </select>
@@ -501,25 +528,25 @@ export default function AddDoctorPage() {
                       </div>
                     </div>
                   </div>
-                  <div className="adp-time-settings-card">
-                    <div className="adp-ts-title">Time settings</div>
-                    <div className="adp-g2">
-                      <div className="adp-field">
-                        <label>Start time</label>
-                        <input type="time" value={monthlyStart} onChange={e => setMonthlyStart(e.target.value)} />
-                      </div>
-                      <div className="adp-field">
-                        <label>End time</label>
-                        <input type="time" value={monthlyEnd} onChange={e => setMonthlyEnd(e.target.value)} />
-                      </div>
-                    </div>
-                    {selectedDates.length > 0 && (
-                      <div className="adp-slots-summary-box" style={{ marginTop: 12 }}>
-                        <strong>{selectedDates.length} date{selectedDates.length > 1 ? 's' : ''} selected</strong><br />
-                        Hours: {monthlyStart} – {monthlyEnd}
-                      </div>
-                    )}
+                  <div style={{ maxHeight: "60vh", overflowY: "auto" }} >
+                    {selectedDates?.map(ds => {
+                      const [y, m, d] = ds.split('-');
+                      return (<div className="adp-time-settings-card">
+                        <div className="adp-ts-title">Time settings - {parseInt(d)} {MONTHS_S[parseInt(m) - 1]} {y}</div>
+                        <div className="adp-g2">
+                          <div className="adp-field">
+                            <label>Start time</label>
+                            <input type="time" value={selectedDayTimes?.find(item => item.date === ds)?.start} onChange={e => updateTime(ds, e.target.value, null)} />
+                          </div>
+                          <div className="adp-field">
+                            <label>End time</label>
+                            <input type="time" value={selectedDayTimes?.find(item => item.date === ds)?.end} onChange={e => updateTime(ds, null, e.target.value)} />
+                          </div>
+                        </div>
+                      </div>)
+                    })}
                   </div>
+
                 </div>
               </div>
             )}
